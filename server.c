@@ -1076,8 +1076,7 @@ server_new(
 		free(ret);
 		return NULL;
 	}
-	ret->strm->ctx = NULL;
-	ret->strm->nextstrm = NULL;
+	memset(ret->strm, 0, sizeof(ret->strm));
 
 	/* setup normal or SSL-wrapped socket first */
 #ifdef HAVE_SSL
