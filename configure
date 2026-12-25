@@ -631,7 +631,6 @@ LIBONIGURUMA
 SSL_ENABLED_FALSE
 SSL_ENABLED_TRUE
 LIBSSL
-LIBSNAPPY
 LIBLZ4
 LIBGZIP
 LIBOBJS
@@ -664,6 +663,7 @@ MAINTAINER_MODE_FALSE
 MAINTAINER_MODE_TRUE
 am__xargs_n
 am__rm_f_notfound
+AM_JOBSERVER
 AM_BACKSLASH
 AM_DEFAULT_VERBOSITY
 AM_DEFAULT_V
@@ -671,6 +671,7 @@ AM_V
 CSCOPE
 ETAGS
 CTAGS
+am__tar_ignore_stderr
 am__untar
 am__tar
 AMTAR
@@ -739,11 +740,11 @@ ac_subst_files=''
 ac_user_opts='
 enable_option_checking
 enable_silent_rules
+enable_jobserver
 enable_maintainer_mode
 enable_dependency_tracking
 with_gzip
 with_lz4
-with_snappy
 with_ssl
 with_oniguruma
 with_pcre2
@@ -1386,6 +1387,7 @@ Optional Features:
   --enable-FEATURE[=ARG]  include FEATURE [ARG=yes]
   --enable-silent-rules   less verbose build output (undo: "make V=1")
   --disable-silent-rules  verbose build output (undo: "make V=0")
+  --enable-jobserver      let compilers and linkers use the GNU make jobserver
   --disable-maintainer-mode
                           disable make rules and dependencies not useful (and
                           sometimes confusing) to the casual installer
@@ -1399,7 +1401,6 @@ Optional Packages:
   --without-PACKAGE       do not use PACKAGE (same as --with-PACKAGE=no)
 support gzip compression for sending/receiving
 support lz4 compression for sending/receiving
-support snappy compression for sending/receiving
 support ssl encryption for sending/receiving
 use oniguruma regex library
 use pcre2 regex library
@@ -2725,7 +2726,7 @@ RELEASEDATE=2026-07-20
 
 ac_config_headers="$ac_config_headers config.h"
 
-am__api_version='1.18'
+am__api_version='1.20'
 
 
 
@@ -2990,7 +2991,15 @@ printf '%s\n' "$am_cv_filesystem_timestamp_resolution" >&6; }
 { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether build environment is sane" >&5
 printf %s "checking whether build environment is sane... " >&6; }
 # Reject unsafe characters in $srcdir or the absolute working directory
-# name.  Accept space and tab only in the latter.
+# name.  Accept space and tab only in the latter.  Also reject ':', ';'
+# and '|' in $srcdir (`make' defect). '|' separates order-only prerequisites,
+# ';' breaks the dependency-tracking setup in config.status, and ':' separates
+# VPATH entries.  (Autoconf's search for auxiliary files usually fails on
+# ':' before we get here, though.)
+# Reject '<' and '>' in $srcdir as well: unquoted source paths in compiler
+# commands would be interpreted as shell redirections, possibly clobbering
+# files in the build directory.  Likewise reject '(' and ')', which are
+# shell syntax errors in those commands.
 am_lf='
 '
 case `pwd` in
@@ -3000,7 +3009,7 @@ printf '%s\n' "no" >&6; }
     as_fn_error $? "unsafe absolute working directory name" "$LINENO" 5;;
 esac
 case $srcdir in
-  *[\\\"\#\$\&\'\`$am_lf\ \	]*)
+  *[\\\"\#\$\&\'\`$am_lf\ \	:\;\|\<\>\(\)]*)
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: no" >&5
 printf '%s\n' "no" >&6; }
     as_fn_error $? "unsafe srcdir value: '$srcdir'" "$LINENO" 5;;
@@ -3042,14 +3051,11 @@ fi
 # If we didn't sleep, we still need to ensure time stamps of config.status and
 # generated files are strictly newer.
 am_sleep_pid=
-if test -e conftest.file || grep 'slept: no' conftest.file >/dev/null 2>&1
+if grep 'slept: no' conftest.file >/dev/null 2>&1
 then :
-
-else case e in #(
-  e)   ( sleep "$am_cv_filesystem_timestamp_resolution" ) &
+    ( sleep "$am_cv_filesystem_timestamp_resolution" ) &
   am_sleep_pid=$!
- ;;
-esac
+
 fi
 
 rm -f conftest.file
@@ -3370,6 +3376,35 @@ fi
 printf '%s\n' "$am_cv_make_support_nested_variables" >&6; }
 AM_BACKSLASH='\'
 
+# Check whether --enable-jobserver was given.
+if test ${enable_jobserver+y}
+then :
+  enableval=$enable_jobserver;
+else case e in #(
+  e) enable_jobserver=no ;;
+esac
+fi
+
+AM_JOBSERVER=
+case $enable_jobserver in #(
+  yes) :
+
+    if ${MAKE-make} --version 2>/dev/null | grep 'GNU Make' >/dev/null
+then :
+
+else case e in #(
+  e) as_fn_error $? "--enable-jobserver requires GNU make" "$LINENO" 5 ;;
+esac
+fi
+                    AM_JOBSERVER='$(if $(findstring n,$(firstword -$(MAKEFLAGS)))$(findstring q,$(firstword -$(MAKEFLAGS)))$(findstring t,$(firstword -$(MAKEFLAGS))),,+)'
+   ;; #(
+  no) :
+     ;; #(
+  *) :
+    as_fn_error $? "bad value '$enable_jobserver' for --enable-jobserver" "$LINENO" 5 ;;
+esac
+
+
 am__rm_f_notfound=
 if (rm -f && rm -fr && rm -rf) 2>/dev/null
 then :
@@ -3402,7 +3437,7 @@ if test "$am_cv_xargs_n_works" = yes
 then :
   am__xargs_n='xargs -n'
 else case e in #(
-  e)   am__xargs_n='am__xargs_n () { shift; sed "s/ /\\n/g" | while read am__xargs_n_arg; do "" "$am__xargs_n_arg"; done; }'
+  e)   am__xargs_n='$(SHELL) -c '\''shift; tr " " "\\012" | while read am__xargs_n_arg; do test -z "$$am__xargs_n_arg" || "$" "$$am__xargs_n_arg"; done'\'' am__xargs_n'
  ;;
 esac
 fi
@@ -3461,10 +3496,15 @@ mkdir_p='$(MKDIR_P)'
 
 # We need awk for the "check" target (and possibly the TAP driver).  The
 # system "awk" is bad on some platforms.
-# Always define AMTAR for backward compatibility.  Yes, it's still used
-# in the wild :-(  We should find a proper way to deprecate it ...
+# Always define AMTAR for backward compatibility.  It's still used
+# in the wild, let's not break things.
 AMTAR='$${TAR-tar}'
 
+
+# The dist rules treat anything $(am__tar) writes to standard error as
+# a failure (automake bug#19614).  Set this to "yes" for archivers that
+# write there when all is well; cpio reports a block count.
+am__tar_ignore_stderr=no
 
 # We'll loop over all known methods to create a tar archive until one works.
 _am_tools='gnutar plaintar pax cpio none'
@@ -3516,14 +3556,17 @@ printf %s "checking how to create a ustar tar archive... " >&6; }
   _am_tools=${am_cv_prog_tar_ustar-$_am_tools}
 
   for _am_tool in $_am_tools; do
+    am__tar_ignore_stderr=no
     case $_am_tool in
     gnutar)
       for _am_tar in tar gnutar gtar; do
-        { echo "$as_me:$LINENO: $_am_tar --version" >&5
+        if { echo "$as_me:$LINENO: $_am_tar --version" >&5
    ($_am_tar --version) >&5 2>&5
    ac_status=$?
    echo "$as_me:$LINENO: \$? = $ac_status" >&5
-   (exit $ac_status); } && break
+   (exit $ac_status); }; then
+          ($_am_tar --version) 2>&1 | grep -i busybox >/dev/null || break
+        fi
       done
       am__tar="$_am_tar --format=ustar -chf - "'"$$tardir"'
       am__tar_="$_am_tar --format=ustar -chf - "'"$tardir"'
@@ -3531,8 +3574,11 @@ printf %s "checking how to create a ustar tar archive... " >&6; }
       ;;
     plaintar)
       # Must skip GNU tar: if it does not support --format= it doesn't create
-      # ustar tarball either.
-      (tar --version) >/dev/null 2>&1 && continue
+      # ustar tarball either.  The same goes for bsdtar, whose default format
+      # is not ustar.  BusyBox tar, which lacks --format=, is fine here.
+      if (tar --version) >/dev/null 2>&1; then
+        (tar --version) 2>&1 | grep -i busybox >/dev/null || continue
+      fi
       am__tar='tar chf - "$$tardir"'
       am__tar_='tar chf - "$tardir"'
       am__untar='tar xf -'
@@ -3546,6 +3592,7 @@ printf %s "checking how to create a ustar tar archive... " >&6; }
       am__tar='find "$$tardir" -print | cpio -o -H ustar -L'
       am__tar_='find "$tardir" -print | cpio -o -H ustar -L'
       am__untar='cpio -i -H ustar -d'
+      am__tar_ignore_stderr=yes
       ;;
     none)
       am__tar=false
@@ -3594,6 +3641,7 @@ fi
 
   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $am_cv_prog_tar_ustar" >&5
 printf '%s\n' "$am_cv_prog_tar_ustar" >&6; }
+
 
 
 
@@ -4768,7 +4816,7 @@ _ACEOF
   rm -f -r a.out a.exe b.out conftest.$ac_ext conftest.$ac_objext \
     conftest.dSYM conftest1.$ac_ext conftest1.$ac_objext conftest1.dSYM \
     conftest2.$ac_ext conftest2.$ac_objext conftest2.dSYM
-  unset am_i ;;
+  { am_i=; unset am_i;} ;;
 esac
 fi
 { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $am_cv_prog_cc_c_o" >&5
@@ -6091,100 +6139,6 @@ as_fn_error $? "--with-lz4 was given, but test for lz4 failed
 See 'config.log' for more details" "$LINENO" 5; }
 					 fi
 					 LIBLZ4=
-
-	 ;;
-esac
-fi
-
-fi
-
-
-# Check whether --with-snappy was given.
-if test ${with_snappy+y}
-then :
-  withval=$with_snappy;
-else case e in #(
-  e) with_snappy=check ;;
-esac
-fi
-
-LIBSNAPPY=
-if test "x$with_snappy" != xno
-then :
-         for ac_header in snappy-c.h
-do :
-  ac_fn_c_check_header_compile "$LINENO" "snappy-c.h" "ac_cv_header_snappy_c_h" "$ac_includes_default"
-if test "x$ac_cv_header_snappy_c_h" = xyes
-then :
-  printf '%s\n' "#define HAVE_SNAPPY_C_H 1" >>confdefs.h
-
-else case e in #(
-  e) LIBSNAPPY=_missing_header ;;
-esac
-fi
-
-done
-	   as_ac_Lib=`printf '%s\n' "ac_cv_lib_snappy${LIBSNAPPY}""_snappy_compress" | sed "$as_sed_sh"`
-{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for snappy_compress in -lsnappy${LIBSNAPPY}" >&5
-printf %s "checking for snappy_compress in -lsnappy${LIBSNAPPY}... " >&6; }
-if eval test \${$as_ac_Lib+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e) ac_check_lib_save_LIBS=$LIBS
-LIBS="-lsnappy${LIBSNAPPY}  $LIBS"
-cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-
-/* Override any GCC internal prototype to avoid an error.
-   Use char because int might match the return type of a GCC
-   builtin and then its argument prototype would still apply.
-   The 'extern "C"' is for builds by C++ compilers;
-   although this is not generally supported in C code supporting it here
-   has little cost and some practical benefit (sr 110532).  */
-#ifdef __cplusplus
-extern "C"
-#endif
-char snappy_compress (void);
-int
-main (void)
-{
-return snappy_compress ();
-  ;
-  return 0;
-}
-_ACEOF
-if ac_fn_c_try_link "$LINENO"
-then :
-  eval "$as_ac_Lib=yes"
-else case e in #(
-  e) eval "$as_ac_Lib=no" ;;
-esac
-fi
-rm -f core conftest.err conftest.$ac_objext conftest.beam \
-    conftest$ac_exeext conftest.$ac_ext
-LIBS=$ac_check_lib_save_LIBS ;;
-esac
-fi
-eval ac_res=\$$as_ac_Lib
-	       { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $ac_res" >&5
-printf '%s\n' "$ac_res" >&6; }
-if eval test \"x\$"$as_ac_Lib"\" = x"yes"
-then :
-  LIBSNAPPY=-lsnappy
-
-
-printf '%s\n' "#define HAVE_SNAPPY 1" >>confdefs.h
-
-
-else case e in #(
-  e) if test "x$with_snappy" != xcheck; then
-					 { { printf '%s\n' "$as_me:${as_lineno-$LINENO}: error: in '$ac_pwd':" >&5
-printf '%s\n' "$as_me: error: in '$ac_pwd':" >&2;}
-as_fn_error $? "--with-snappy was given, but test for snappy failed
-See 'config.log' for more details" "$LINENO" 5; }
-					 fi
-					 LIBSNAPPY=
 
 	 ;;
 esac

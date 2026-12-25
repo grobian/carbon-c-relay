@@ -192,24 +192,23 @@ struct _rcptr_trsp {
     crPLAIN = 321,                 /* crPLAIN  */
     crGZIP = 322,                  /* crGZIP  */
     crLZ4 = 323,                   /* crLZ4  */
-    crSNAPPY = 324,                /* crSNAPPY  */
-    crSSL = 325,                   /* crSSL  */
-    crMTLS = 326,                  /* crMTLS  */
-    crUNIX = 327,                  /* crUNIX  */
-    crPROTOMIN = 328,              /* crPROTOMIN  */
-    crPROTOMAX = 329,              /* crPROTOMAX  */
-    crSSL3 = 330,                  /* crSSL3  */
-    crTLS1_0 = 331,                /* crTLS1_0  */
-    crTLS1_1 = 332,                /* crTLS1_1  */
-    crTLS1_2 = 333,                /* crTLS1_2  */
-    crTLS1_3 = 334,                /* crTLS1_3  */
-    crCIPHERS = 335,               /* crCIPHERS  */
-    crCIPHERSUITES = 336,          /* crCIPHERSUITES  */
-    crINCLUDE = 337,               /* crINCLUDE  */
-    crCOMMENT = 338,               /* crCOMMENT  */
-    crSTRING = 339,                /* crSTRING  */
-    crUNEXPECTED = 340,            /* crUNEXPECTED  */
-    crINTVAL = 341                 /* crINTVAL  */
+    crSSL = 324,                   /* crSSL  */
+    crMTLS = 325,                  /* crMTLS  */
+    crUNIX = 326,                  /* crUNIX  */
+    crPROTOMIN = 327,              /* crPROTOMIN  */
+    crPROTOMAX = 328,              /* crPROTOMAX  */
+    crSSL3 = 329,                  /* crSSL3  */
+    crTLS1_0 = 330,                /* crTLS1_0  */
+    crTLS1_1 = 331,                /* crTLS1_1  */
+    crTLS1_2 = 332,                /* crTLS1_2  */
+    crTLS1_3 = 333,                /* crTLS1_3  */
+    crCIPHERS = 334,               /* crCIPHERS  */
+    crCIPHERSUITES = 335,          /* crCIPHERSUITES  */
+    crINCLUDE = 336,               /* crINCLUDE  */
+    crCOMMENT = 337,               /* crCOMMENT  */
+    crSTRING = 338,                /* crSTRING  */
+    crUNEXPECTED = 339,            /* crUNEXPECTED  */
+    crINTVAL = 340                 /* crINTVAL  */
   };
   typedef enum router_yytokentype router_yytoken_kind_t;
 #endif
@@ -283,7 +282,7 @@ union ROUTER_YYSTYPE
   struct _rcptr_trsp_ssl * cluster_transport_opt_ssl; /* cluster_transport_opt_ssl  */
   tlsprotover transport_ssl_protover;      /* transport_ssl_protover  */
 
-#line 287 "conffile.tab.h"
+#line 286 "conffile.tab.h"
 
 };
 typedef union ROUTER_YYSTYPE ROUTER_YYSTYPE;

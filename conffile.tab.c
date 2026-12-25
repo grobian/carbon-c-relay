@@ -199,98 +199,97 @@ enum yysymbol_kind_t
   YYSYMBOL_crPLAIN = 66,                   /* crPLAIN  */
   YYSYMBOL_crGZIP = 67,                    /* crGZIP  */
   YYSYMBOL_crLZ4 = 68,                     /* crLZ4  */
-  YYSYMBOL_crSNAPPY = 69,                  /* crSNAPPY  */
-  YYSYMBOL_crSSL = 70,                     /* crSSL  */
-  YYSYMBOL_crMTLS = 71,                    /* crMTLS  */
-  YYSYMBOL_crUNIX = 72,                    /* crUNIX  */
-  YYSYMBOL_crPROTOMIN = 73,                /* crPROTOMIN  */
-  YYSYMBOL_crPROTOMAX = 74,                /* crPROTOMAX  */
-  YYSYMBOL_crSSL3 = 75,                    /* crSSL3  */
-  YYSYMBOL_crTLS1_0 = 76,                  /* crTLS1_0  */
-  YYSYMBOL_crTLS1_1 = 77,                  /* crTLS1_1  */
-  YYSYMBOL_crTLS1_2 = 78,                  /* crTLS1_2  */
-  YYSYMBOL_crTLS1_3 = 79,                  /* crTLS1_3  */
-  YYSYMBOL_crCIPHERS = 80,                 /* crCIPHERS  */
-  YYSYMBOL_crCIPHERSUITES = 81,            /* crCIPHERSUITES  */
-  YYSYMBOL_crINCLUDE = 82,                 /* crINCLUDE  */
-  YYSYMBOL_crCOMMENT = 83,                 /* crCOMMENT  */
-  YYSYMBOL_crSTRING = 84,                  /* crSTRING  */
-  YYSYMBOL_crUNEXPECTED = 85,              /* crUNEXPECTED  */
-  YYSYMBOL_crINTVAL = 86,                  /* crINTVAL  */
-  YYSYMBOL_87_ = 87,                       /* ';'  */
-  YYSYMBOL_88_ = 88,                       /* '='  */
-  YYSYMBOL_89_ = 89,                       /* '*'  */
-  YYSYMBOL_YYACCEPT = 90,                  /* $accept  */
-  YYSYMBOL_stmts = 91,                     /* stmts  */
-  YYSYMBOL_opt_stmt = 92,                  /* opt_stmt  */
-  YYSYMBOL_stmt = 93,                      /* stmt  */
-  YYSYMBOL_command = 94,                   /* command  */
-  YYSYMBOL_cluster = 95,                   /* cluster  */
-  YYSYMBOL_cluster_type = 96,              /* cluster_type  */
-  YYSYMBOL_cluster_useall = 97,            /* cluster_useall  */
-  YYSYMBOL_cluster_opt_useall = 98,        /* cluster_opt_useall  */
-  YYSYMBOL_cluster_ch = 99,                /* cluster_ch  */
-  YYSYMBOL_cluster_opt_repl = 100,         /* cluster_opt_repl  */
-  YYSYMBOL_cluster_opt_dynamic = 101,      /* cluster_opt_dynamic  */
-  YYSYMBOL_cluster_file = 102,             /* cluster_file  */
-  YYSYMBOL_cluster_paths = 103,            /* cluster_paths  */
-  YYSYMBOL_cluster_opt_path = 104,         /* cluster_opt_path  */
-  YYSYMBOL_cluster_path = 105,             /* cluster_path  */
-  YYSYMBOL_cluster_hosts = 106,            /* cluster_hosts  */
-  YYSYMBOL_cluster_opt_host = 107,         /* cluster_opt_host  */
-  YYSYMBOL_cluster_host = 108,             /* cluster_host  */
-  YYSYMBOL_cluster_opt_instance = 109,     /* cluster_opt_instance  */
-  YYSYMBOL_cluster_opt_proto = 110,        /* cluster_opt_proto  */
-  YYSYMBOL_cluster_opt_type = 111,         /* cluster_opt_type  */
-  YYSYMBOL_cluster_opt_transport = 112,    /* cluster_opt_transport  */
-  YYSYMBOL_cluster_transport_trans = 113,  /* cluster_transport_trans  */
-  YYSYMBOL_cluster_transport_opt_ssl = 114, /* cluster_transport_opt_ssl  */
-  YYSYMBOL_match = 115,                    /* match  */
-  YYSYMBOL_match_exprs = 116,              /* match_exprs  */
-  YYSYMBOL_match_exprs2 = 117,             /* match_exprs2  */
-  YYSYMBOL_match_opt_expr = 118,           /* match_opt_expr  */
-  YYSYMBOL_match_expr = 119,               /* match_expr  */
-  YYSYMBOL_match_opt_validate = 120,       /* match_opt_validate  */
-  YYSYMBOL_match_log_or_drop = 121,        /* match_log_or_drop  */
-  YYSYMBOL_match_opt_route = 122,          /* match_opt_route  */
-  YYSYMBOL_match_opt_send_to = 123,        /* match_opt_send_to  */
-  YYSYMBOL_match_send_to = 124,            /* match_send_to  */
-  YYSYMBOL_match_dsts = 125,               /* match_dsts  */
-  YYSYMBOL_match_dsts2 = 126,              /* match_dsts2  */
-  YYSYMBOL_match_opt_dst = 127,            /* match_opt_dst  */
-  YYSYMBOL_match_dst = 128,                /* match_dst  */
-  YYSYMBOL_match_opt_stop = 129,           /* match_opt_stop  */
-  YYSYMBOL_rewrite = 130,                  /* rewrite  */
-  YYSYMBOL_aggregate = 131,                /* aggregate  */
-  YYSYMBOL_aggregate_opt_timestamp = 132,  /* aggregate_opt_timestamp  */
-  YYSYMBOL_aggregate_ts_when = 133,        /* aggregate_ts_when  */
-  YYSYMBOL_aggregate_computes = 134,       /* aggregate_computes  */
-  YYSYMBOL_aggregate_opt_compute = 135,    /* aggregate_opt_compute  */
-  YYSYMBOL_aggregate_compute = 136,        /* aggregate_compute  */
-  YYSYMBOL_aggregate_comp_type = 137,      /* aggregate_comp_type  */
-  YYSYMBOL_aggregate_opt_send_to = 138,    /* aggregate_opt_send_to  */
-  YYSYMBOL_send = 139,                     /* send  */
-  YYSYMBOL_statistics = 140,               /* statistics  */
-  YYSYMBOL_statistics_opt_interval = 141,  /* statistics_opt_interval  */
-  YYSYMBOL_statistics_opt_counters = 142,  /* statistics_opt_counters  */
-  YYSYMBOL_statistics_opt_prefix = 143,    /* statistics_opt_prefix  */
-  YYSYMBOL_listen = 144,                   /* listen  */
-  YYSYMBOL_listener = 145,                 /* listener  */
-  YYSYMBOL_transport_ssl_or_mtls = 146,    /* transport_ssl_or_mtls  */
-  YYSYMBOL_transport_opt_ssl = 147,        /* transport_opt_ssl  */
-  YYSYMBOL_transport_opt_ssl_protos = 148, /* transport_opt_ssl_protos  */
-  YYSYMBOL_transport_ssl_proto = 149,      /* transport_ssl_proto  */
-  YYSYMBOL_transport_ssl_prototype = 150,  /* transport_ssl_prototype  */
-  YYSYMBOL_transport_ssl_protover = 151,   /* transport_ssl_protover  */
-  YYSYMBOL_transport_opt_ssl_ciphers = 152, /* transport_opt_ssl_ciphers  */
-  YYSYMBOL_transport_opt_ssl_ciphersuites = 153, /* transport_opt_ssl_ciphersuites  */
-  YYSYMBOL_transport_mode_trans = 154,     /* transport_mode_trans  */
-  YYSYMBOL_transport_mode = 155,           /* transport_mode  */
-  YYSYMBOL_receptors = 156,                /* receptors  */
-  YYSYMBOL_opt_receptor = 157,             /* opt_receptor  */
-  YYSYMBOL_receptor = 158,                 /* receptor  */
-  YYSYMBOL_rcptr_proto = 159,              /* rcptr_proto  */
-  YYSYMBOL_include = 160                   /* include  */
+  YYSYMBOL_crSSL = 69,                     /* crSSL  */
+  YYSYMBOL_crMTLS = 70,                    /* crMTLS  */
+  YYSYMBOL_crUNIX = 71,                    /* crUNIX  */
+  YYSYMBOL_crPROTOMIN = 72,                /* crPROTOMIN  */
+  YYSYMBOL_crPROTOMAX = 73,                /* crPROTOMAX  */
+  YYSYMBOL_crSSL3 = 74,                    /* crSSL3  */
+  YYSYMBOL_crTLS1_0 = 75,                  /* crTLS1_0  */
+  YYSYMBOL_crTLS1_1 = 76,                  /* crTLS1_1  */
+  YYSYMBOL_crTLS1_2 = 77,                  /* crTLS1_2  */
+  YYSYMBOL_crTLS1_3 = 78,                  /* crTLS1_3  */
+  YYSYMBOL_crCIPHERS = 79,                 /* crCIPHERS  */
+  YYSYMBOL_crCIPHERSUITES = 80,            /* crCIPHERSUITES  */
+  YYSYMBOL_crINCLUDE = 81,                 /* crINCLUDE  */
+  YYSYMBOL_crCOMMENT = 82,                 /* crCOMMENT  */
+  YYSYMBOL_crSTRING = 83,                  /* crSTRING  */
+  YYSYMBOL_crUNEXPECTED = 84,              /* crUNEXPECTED  */
+  YYSYMBOL_crINTVAL = 85,                  /* crINTVAL  */
+  YYSYMBOL_86_ = 86,                       /* ';'  */
+  YYSYMBOL_87_ = 87,                       /* '='  */
+  YYSYMBOL_88_ = 88,                       /* '*'  */
+  YYSYMBOL_YYACCEPT = 89,                  /* $accept  */
+  YYSYMBOL_stmts = 90,                     /* stmts  */
+  YYSYMBOL_opt_stmt = 91,                  /* opt_stmt  */
+  YYSYMBOL_stmt = 92,                      /* stmt  */
+  YYSYMBOL_command = 93,                   /* command  */
+  YYSYMBOL_cluster = 94,                   /* cluster  */
+  YYSYMBOL_cluster_type = 95,              /* cluster_type  */
+  YYSYMBOL_cluster_useall = 96,            /* cluster_useall  */
+  YYSYMBOL_cluster_opt_useall = 97,        /* cluster_opt_useall  */
+  YYSYMBOL_cluster_ch = 98,                /* cluster_ch  */
+  YYSYMBOL_cluster_opt_repl = 99,          /* cluster_opt_repl  */
+  YYSYMBOL_cluster_opt_dynamic = 100,      /* cluster_opt_dynamic  */
+  YYSYMBOL_cluster_file = 101,             /* cluster_file  */
+  YYSYMBOL_cluster_paths = 102,            /* cluster_paths  */
+  YYSYMBOL_cluster_opt_path = 103,         /* cluster_opt_path  */
+  YYSYMBOL_cluster_path = 104,             /* cluster_path  */
+  YYSYMBOL_cluster_hosts = 105,            /* cluster_hosts  */
+  YYSYMBOL_cluster_opt_host = 106,         /* cluster_opt_host  */
+  YYSYMBOL_cluster_host = 107,             /* cluster_host  */
+  YYSYMBOL_cluster_opt_instance = 108,     /* cluster_opt_instance  */
+  YYSYMBOL_cluster_opt_proto = 109,        /* cluster_opt_proto  */
+  YYSYMBOL_cluster_opt_type = 110,         /* cluster_opt_type  */
+  YYSYMBOL_cluster_opt_transport = 111,    /* cluster_opt_transport  */
+  YYSYMBOL_cluster_transport_trans = 112,  /* cluster_transport_trans  */
+  YYSYMBOL_cluster_transport_opt_ssl = 113, /* cluster_transport_opt_ssl  */
+  YYSYMBOL_match = 114,                    /* match  */
+  YYSYMBOL_match_exprs = 115,              /* match_exprs  */
+  YYSYMBOL_match_exprs2 = 116,             /* match_exprs2  */
+  YYSYMBOL_match_opt_expr = 117,           /* match_opt_expr  */
+  YYSYMBOL_match_expr = 118,               /* match_expr  */
+  YYSYMBOL_match_opt_validate = 119,       /* match_opt_validate  */
+  YYSYMBOL_match_log_or_drop = 120,        /* match_log_or_drop  */
+  YYSYMBOL_match_opt_route = 121,          /* match_opt_route  */
+  YYSYMBOL_match_opt_send_to = 122,        /* match_opt_send_to  */
+  YYSYMBOL_match_send_to = 123,            /* match_send_to  */
+  YYSYMBOL_match_dsts = 124,               /* match_dsts  */
+  YYSYMBOL_match_dsts2 = 125,              /* match_dsts2  */
+  YYSYMBOL_match_opt_dst = 126,            /* match_opt_dst  */
+  YYSYMBOL_match_dst = 127,                /* match_dst  */
+  YYSYMBOL_match_opt_stop = 128,           /* match_opt_stop  */
+  YYSYMBOL_rewrite = 129,                  /* rewrite  */
+  YYSYMBOL_aggregate = 130,                /* aggregate  */
+  YYSYMBOL_aggregate_opt_timestamp = 131,  /* aggregate_opt_timestamp  */
+  YYSYMBOL_aggregate_ts_when = 132,        /* aggregate_ts_when  */
+  YYSYMBOL_aggregate_computes = 133,       /* aggregate_computes  */
+  YYSYMBOL_aggregate_opt_compute = 134,    /* aggregate_opt_compute  */
+  YYSYMBOL_aggregate_compute = 135,        /* aggregate_compute  */
+  YYSYMBOL_aggregate_comp_type = 136,      /* aggregate_comp_type  */
+  YYSYMBOL_aggregate_opt_send_to = 137,    /* aggregate_opt_send_to  */
+  YYSYMBOL_send = 138,                     /* send  */
+  YYSYMBOL_statistics = 139,               /* statistics  */
+  YYSYMBOL_statistics_opt_interval = 140,  /* statistics_opt_interval  */
+  YYSYMBOL_statistics_opt_counters = 141,  /* statistics_opt_counters  */
+  YYSYMBOL_statistics_opt_prefix = 142,    /* statistics_opt_prefix  */
+  YYSYMBOL_listen = 143,                   /* listen  */
+  YYSYMBOL_listener = 144,                 /* listener  */
+  YYSYMBOL_transport_ssl_or_mtls = 145,    /* transport_ssl_or_mtls  */
+  YYSYMBOL_transport_opt_ssl = 146,        /* transport_opt_ssl  */
+  YYSYMBOL_transport_opt_ssl_protos = 147, /* transport_opt_ssl_protos  */
+  YYSYMBOL_transport_ssl_proto = 148,      /* transport_ssl_proto  */
+  YYSYMBOL_transport_ssl_prototype = 149,  /* transport_ssl_prototype  */
+  YYSYMBOL_transport_ssl_protover = 150,   /* transport_ssl_protover  */
+  YYSYMBOL_transport_opt_ssl_ciphers = 151, /* transport_opt_ssl_ciphers  */
+  YYSYMBOL_transport_opt_ssl_ciphersuites = 152, /* transport_opt_ssl_ciphersuites  */
+  YYSYMBOL_transport_mode_trans = 153,     /* transport_mode_trans  */
+  YYSYMBOL_transport_mode = 154,           /* transport_mode  */
+  YYSYMBOL_receptors = 155,                /* receptors  */
+  YYSYMBOL_opt_receptor = 156,             /* opt_receptor  */
+  YYSYMBOL_receptor = 157,                 /* receptor  */
+  YYSYMBOL_rcptr_proto = 158,              /* rcptr_proto  */
+  YYSYMBOL_include = 159                   /* include  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -621,19 +620,19 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  35
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   146
+#define YYLAST   144
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  90
+#define YYNTOKENS  89
 /* YYNNTS -- Number of nonterminals.  */
 #define YYNNTS  71
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  145
+#define YYNRULES  143
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  214
+#define YYNSTATES  212
 
 /* YYMAXUTOK -- Last valid token kind.  */
-#define YYMAXUTOK   341
+#define YYMAXUTOK   340
 
 
 /* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
@@ -651,9 +650,9 @@ static const yytype_int8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,    89,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     2,     2,     2,    87,
-       2,    88,     2,     2,     2,     2,     2,     2,     2,     2,
+       2,     2,    88,     2,     2,     2,     2,     2,     2,     2,
+       2,     2,     2,     2,     2,     2,     2,     2,     2,    86,
+       2,    87,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -681,7 +680,7 @@ static const yytype_int8 yytranslate[] =
       55,    56,    57,    58,    59,    60,    61,    62,    63,    64,
       65,    66,    67,    68,    69,    70,    71,    72,    73,    74,
       75,    76,    77,    78,    79,    80,    81,    82,    83,    84,
-      85,    86
+      85
 };
 
 #if ROUTER_YYDEBUG
@@ -693,16 +692,16 @@ static const yytype_int16 yyrline[] =
      312,   315,   316,   319,   320,   321,   324,   325,   328,   329,
      332,   333,   336,   338,   339,   341,   361,   363,   364,   366,
      388,   389,   390,   400,   401,   402,   405,   406,   407,   411,
-     422,   441,   442,   452,   462,   474,   485,   504,   527,   582,
-     594,   597,   599,   600,   603,   622,   623,   642,   643,   646,
-     647,   650,   651,   654,   657,   667,   670,   672,   673,   676,
-     692,   693,   698,   743,   834,   835,   840,   841,   842,   845,
-     849,   850,   852,   867,   868,   869,   870,   871,   872,   873,
-     883,   884,   887,   888,   893,   908,   933,   934,   945,   946,
-     949,   950,   955,   987,  1011,  1012,  1015,  1018,  1044,  1047,
-    1052,  1065,  1066,  1068,  1069,  1070,  1071,  1072,  1075,  1076,
-    1080,  1081,  1085,  1095,  1112,  1129,  1149,  1158,  1169,  1172,
-    1173,  1176,  1213,  1235,  1236,  1241
+     422,   441,   442,   452,   464,   475,   494,   517,   572,   584,
+     587,   589,   590,   593,   612,   613,   632,   633,   636,   637,
+     640,   641,   644,   647,   657,   660,   662,   663,   666,   682,
+     683,   688,   733,   824,   825,   830,   831,   832,   835,   839,
+     840,   842,   857,   858,   859,   860,   861,   862,   863,   873,
+     874,   877,   878,   883,   898,   923,   924,   935,   936,   939,
+     940,   945,   977,  1001,  1002,  1005,  1008,  1034,  1037,  1042,
+    1055,  1056,  1058,  1059,  1060,  1061,  1062,  1065,  1066,  1070,
+    1071,  1075,  1085,  1102,  1122,  1131,  1142,  1145,  1146,  1149,
+    1186,  1208,  1209,  1214
 };
 #endif
 
@@ -730,12 +729,12 @@ static const char *const yytname[] =
   "crPERCENTILE", "crWRITE", "crSTATISTICS", "crSUBMIT", "crRESET",
   "crCOUNTERS", "crINTERVAL", "crPREFIX", "crWITH", "crLISTEN", "crTYPE",
   "crLINEMODE", "crSYSLOGMODE", "crTRANSPORT", "crPLAIN", "crGZIP",
-  "crLZ4", "crSNAPPY", "crSSL", "crMTLS", "crUNIX", "crPROTOMIN",
-  "crPROTOMAX", "crSSL3", "crTLS1_0", "crTLS1_1", "crTLS1_2", "crTLS1_3",
-  "crCIPHERS", "crCIPHERSUITES", "crINCLUDE", "crCOMMENT", "crSTRING",
-  "crUNEXPECTED", "crINTVAL", "';'", "'='", "'*'", "$accept", "stmts",
-  "opt_stmt", "stmt", "command", "cluster", "cluster_type",
-  "cluster_useall", "cluster_opt_useall", "cluster_ch", "cluster_opt_repl",
+  "crLZ4", "crSSL", "crMTLS", "crUNIX", "crPROTOMIN", "crPROTOMAX",
+  "crSSL3", "crTLS1_0", "crTLS1_1", "crTLS1_2", "crTLS1_3", "crCIPHERS",
+  "crCIPHERSUITES", "crINCLUDE", "crCOMMENT", "crSTRING", "crUNEXPECTED",
+  "crINTVAL", "';'", "'='", "'*'", "$accept", "stmts", "opt_stmt", "stmt",
+  "command", "cluster", "cluster_type", "cluster_useall",
+  "cluster_opt_useall", "cluster_ch", "cluster_opt_repl",
   "cluster_opt_dynamic", "cluster_file", "cluster_paths",
   "cluster_opt_path", "cluster_path", "cluster_hosts", "cluster_opt_host",
   "cluster_host", "cluster_opt_instance", "cluster_opt_proto",
@@ -778,28 +777,28 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-      -2,   -56,   -82,   -28,   -22,   -15,    12,     6,   -13,    70,
-    -101,    -2,   -12,  -101,  -101,  -101,  -101,  -101,  -101,  -101,
-    -101,    35,  -101,  -101,    53,  -101,   -15,    47,    44,    45,
-      46,    20,    16,  -101,  -101,  -101,  -101,  -101,  -101,  -101,
-    -101,  -101,  -101,  -101,    71,    -3,    68,    72,     1,     2,
-      64,  -101,  -101,   -24,     4,     3,     5,    33,    34,    27,
-    -101,     7,  -101,    -3,  -101,  -101,     8,    83,  -101,  -101,
-       1,    77,    74,    75,  -101,  -101,    73,  -101,    15,  -101,
-      69,    76,    78,    43,    75,   -54,   -17,    22,   -62,    90,
-    -101,  -101,  -101,  -101,  -101,  -101,  -101,    29,    23,    82,
-      73,  -101,  -101,  -101,  -101,  -101,    80,  -101,    52,    28,
-    -101,    73,  -101,  -101,  -101,  -101,  -101,  -101,    31,  -101,
-      97,  -101,    22,  -101,  -101,    39,    54,  -101,  -101,  -101,
-    -101,   -24,  -101,    84,  -101,  -101,  -101,   -16,   -11,  -101,
-    -101,  -101,  -101,     0,    55,  -101,    32,  -101,  -101,    37,
-     -16,   -58,  -101,  -101,  -101,  -101,  -101,  -101,   -20,  -101,
-      -5,    88,    38,    42,  -101,  -101,  -101,  -101,  -101,  -101,
-    -101,  -101,  -101,  -101,  -101,  -101,    40,  -101,    89,  -101,
-      48,  -101,    49,    91,    86,  -101,  -101,   -30,   -14,    75,
-      86,  -101,  -101,  -101,    85,  -101,  -101,  -101,  -101,  -101,
-    -101,  -101,  -101,  -101,    81,    73,  -101,  -101,    93,   101,
-    -101,  -101,    56,  -101
+      -2,   -73,   -80,   -39,   -61,   -59,   -29,   -34,   -26,    67,
+    -101,    -2,   -18,  -101,  -101,  -101,  -101,  -101,  -101,  -101,
+    -101,    35,  -101,  -101,    52,  -101,   -59,    46,    43,    42,
+      44,    19,    14,  -101,  -101,  -101,  -101,  -101,  -101,  -101,
+    -101,  -101,  -101,  -101,    69,    -5,    66,    70,     1,     3,
+      60,  -101,  -101,   -25,     4,     5,     6,    28,    29,    24,
+    -101,     7,  -101,    -5,  -101,  -101,     8,    79,  -101,  -101,
+       1,    75,    72,    73,  -101,  -101,    71,  -101,    17,  -101,
+      64,    68,    74,    47,    73,   -54,   -16,    21,   -76,    88,
+    -101,  -101,  -101,  -101,  -101,  -101,  -101,    34,    22,    80,
+      71,  -101,  -101,  -101,  -101,  -101,    76,  -101,    50,    30,
+    -101,    71,  -101,  -101,  -101,  -101,  -101,    31,  -101,    97,
+    -101,    21,  -101,  -101,    45,    53,  -101,  -101,  -101,  -101,
+     -25,  -101,    77,  -101,  -101,  -101,    -9,   -11,  -101,  -101,
+    -101,  -101,     2,    51,  -101,    32,  -101,  -101,    39,    -9,
+     -57,  -101,  -101,  -101,  -101,  -101,  -101,   -20,  -101,     0,
+      86,    37,    41,  -101,  -101,  -101,  -101,  -101,  -101,  -101,
+    -101,  -101,  -101,  -101,    40,  -101,    89,  -101,    48,  -101,
+      49,    85,    81,  -101,  -101,    11,   -14,    73,    81,  -101,
+    -101,  -101,    87,  -101,  -101,  -101,  -101,  -101,  -101,  -101,
+    -101,  -101,    82,    71,  -101,  -101,    84,   101,  -101,  -101,
+      54,  -101
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -807,40 +806,40 @@ static const yytype_int8 yypact[] =
    means the default is an error.  */
 static const yytype_uint8 yydefact[] =
 {
-       3,     0,     0,     0,     0,     0,   106,     0,     0,     0,
+       3,     0,     0,     0,     0,     0,   105,     0,     0,     0,
        2,     3,     0,     6,     7,     8,     9,    10,    11,    12,
-      13,     0,    64,    59,    65,    60,    62,     0,     0,     0,
-       0,   108,     0,   112,   145,     1,     4,     5,    18,    19,
+      13,     0,    63,    58,    64,    59,    61,     0,     0,     0,
+       0,   107,     0,   111,   143,     1,     4,     5,    18,    19,
       20,    23,    24,    25,    31,     0,    21,    26,     0,     0,
-      69,    63,    61,     0,     0,     0,     0,     0,   110,   136,
+      68,    62,    60,     0,     0,     0,     0,     0,   109,   134,
       30,    40,    14,    37,    22,    16,     0,    28,    35,    15,
-      33,     0,     0,    71,    74,    79,    80,    75,    77,    82,
-       0,     0,     0,     0,   102,     0,   116,     0,     0,    43,
+      33,     0,     0,    70,    73,    78,    79,    74,    76,    81,
+       0,     0,     0,     0,   101,     0,   115,     0,     0,    43,
       38,    36,    27,    29,    17,    32,    34,     0,     0,     0,
-      80,    72,    81,   104,    78,    76,     0,   107,     0,     0,
-     103,    80,   132,   133,   134,   135,   114,   115,     0,   137,
-       0,   113,   139,    41,    42,     0,    46,    67,    68,    66,
-      70,     0,    58,     0,   109,   111,   105,   118,     0,   140,
-     138,    44,    45,     0,    49,    73,     0,   121,   122,   128,
-     118,     0,   144,   143,   142,   141,    47,    48,     0,    39,
-      55,     0,     0,   130,   119,   123,   124,   125,   126,   127,
-     120,    51,    52,    53,    54,    56,     0,    50,    84,   129,
-       0,   117,     0,     0,     0,   131,    57,     0,     0,   102,
-      90,    86,    87,    88,     0,    93,    94,    95,    96,    97,
-      98,   100,   101,    99,     0,    80,    91,    89,     0,     0,
-      83,    85,     0,    92
+      79,    71,    80,   103,    77,    75,     0,   106,     0,     0,
+     102,    79,   131,   132,   133,   113,   114,     0,   135,     0,
+     112,   137,    41,    42,     0,    46,    66,    67,    65,    69,
+       0,    57,     0,   108,   110,   104,   117,     0,   138,   136,
+      44,    45,     0,    49,    72,     0,   120,   121,   127,   117,
+       0,   142,   141,   140,   139,    47,    48,     0,    39,    54,
+       0,     0,   129,   118,   122,   123,   124,   125,   126,   119,
+      51,    52,    53,    55,     0,    50,    83,   128,     0,   116,
+       0,     0,     0,   130,    56,     0,     0,   101,    89,    85,
+      86,    87,     0,    92,    93,    94,    95,    96,    97,    99,
+     100,    98,     0,    79,    90,    88,     0,     0,    82,    84,
+       0,    91
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-    -101,  -101,   119,  -101,  -101,  -101,  -101,  -101,  -101,  -101,
-    -101,  -101,  -101,  -101,  -101,    61,    79,  -101,  -101,  -101,
+    -101,  -101,   118,  -101,  -101,  -101,  -101,  -101,  -101,  -101,
+    -101,  -101,  -101,  -101,  -101,    63,    78,  -101,  -101,  -101,
     -101,  -101,  -101,  -101,  -101,  -101,  -101,    -1,  -101,  -101,
-    -101,  -101,  -101,  -101,    63,    10,    59,  -101,  -101,  -100,
-    -101,  -101,  -101,  -101,   -52,  -101,  -101,  -101,   -50,  -101,
+    -101,  -101,  -101,  -101,    57,     9,    56,  -101,  -101,  -100,
+    -101,  -101,  -101,  -101,   -52,  -101,  -101,  -101,   -49,  -101,
     -101,  -101,  -101,  -101,  -101,  -101,  -101,  -101,    -7,  -101,
-    -101,  -101,  -101,  -101,  -101,  -101,    24,  -101,  -101,  -101,
+    -101,  -101,  -101,  -101,  -101,  -101,    23,  -101,  -101,  -101,
     -101
 };
 
@@ -849,11 +848,11 @@ static const yytype_uint8 yydefgoto[] =
 {
        0,     9,    10,    11,    12,    13,    45,    46,    65,    47,
       67,    94,    48,    69,    95,    70,    62,    91,    63,    89,
-     126,   144,   159,   160,   177,    14,    24,    25,    52,    26,
-      50,   129,    73,   100,   110,    76,    77,   105,    78,   103,
-      15,    16,   184,   194,   189,   207,   190,   204,   111,    17,
-      18,    31,    58,    84,    19,    33,   118,   119,   149,   150,
-     151,   170,   163,   181,    86,    87,   121,   140,   122,   155,
+     125,   143,   158,   159,   175,    14,    24,    25,    52,    26,
+      50,   128,    73,   100,   110,    76,    77,   105,    78,   103,
+      15,    16,   182,   192,   187,   205,   188,   202,   111,    17,
+      18,    31,    58,    84,    19,    33,   117,   118,   148,   149,
+     150,   169,   162,   179,    86,    87,   120,   139,   121,   154,
       20
 };
 
@@ -862,88 +861,88 @@ static const yytype_uint8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_uint8 yytable[] =
 {
-     132,     1,    22,    74,    29,   152,   153,    23,   191,   192,
-     193,   136,   112,   113,   114,   115,     2,   165,   166,   167,
-     168,   169,   123,     3,   124,    51,    27,     4,    21,     5,
-     195,   196,   197,   198,   199,   200,   201,   202,   203,    38,
-      39,    40,    41,    42,    43,    44,   171,   172,   173,   174,
-     127,   128,     6,   116,   117,   141,   142,   147,   148,     7,
-      75,   154,    28,   156,   157,   175,   176,    30,    32,    22,
-      35,    34,    49,    53,    54,    37,    57,    55,    56,    59,
-       8,    61,    60,    64,    66,    68,    71,    72,    79,    80,
-      82,    81,    85,    83,    92,    88,    93,    97,    98,    75,
-      99,   102,   106,   109,   125,   210,   120,   130,   131,   107,
-     134,   138,   135,   108,   133,   137,   143,   162,   161,   146,
-     158,   178,   179,   180,   182,   183,   208,   212,   187,   188,
-      36,    96,   185,   186,   209,   211,   101,   104,   206,   205,
-     213,   145,    90,   164,     0,     0,   139
+     131,     1,    74,    22,    29,   151,   152,   122,    23,   123,
+      21,   135,   112,   113,   114,    27,     2,   164,   165,   166,
+     167,   168,    28,     3,    22,    51,    30,     4,    32,     5,
+     193,   194,   195,   196,   197,   198,   199,   200,   201,    38,
+      39,    40,    41,    42,    43,    44,   170,   171,   172,   189,
+     190,   191,     6,   115,   116,   126,   127,    34,    75,     7,
+     153,   140,   141,   146,   147,   155,   156,    35,    37,   173,
+     174,    49,    53,    54,    55,    57,    56,    59,    61,     8,
+      60,    64,    66,    72,    68,    82,    71,    79,    83,    85,
+      80,    81,    93,    92,    88,    97,    98,   106,    99,   102,
+      75,   107,   124,   208,   119,   129,   130,   109,   133,   108,
+     132,   137,   145,   134,   136,   142,   157,   160,   161,   176,
+     177,   178,   185,   180,   186,   181,   209,   210,   206,    36,
+     101,   183,   184,    96,   104,   207,   204,   211,   203,   144,
+       0,    90,   163,     0,   138
 };
 
 static const yytype_int16 yycheck[] =
 {
-     100,     3,    84,    27,     5,    16,    17,    89,    38,    39,
-      40,   111,    66,    67,    68,    69,    18,    75,    76,    77,
-      78,    79,    84,    25,    86,    26,    54,    29,    84,    31,
+     100,     3,    27,    83,     5,    16,    17,    83,    88,    85,
+      83,   111,    66,    67,    68,    54,    18,    74,    75,    76,
+      77,    78,    83,    25,    83,    26,    55,    29,    62,    31,
       44,    45,    46,    47,    48,    49,    50,    51,    52,     4,
-       5,     6,     7,     8,     9,    10,    66,    67,    68,    69,
-      21,    22,    54,    70,    71,    16,    17,    73,    74,    61,
-      84,    72,    84,    63,    64,    70,    71,    55,    62,    84,
-       0,    84,    19,    26,    30,    87,    56,    32,    32,    63,
-      82,    84,    11,    15,    12,    84,    84,    23,    84,    86,
-      57,    86,    65,    59,    86,    88,    13,    20,    24,    84,
-      25,    28,    33,    60,    14,   205,    84,    84,    26,    33,
-      58,    14,    84,    35,    34,    84,    62,    80,    86,    35,
-      65,    33,    84,    81,    84,    36,    41,    26,    37,    43,
-      11,    70,    84,    84,    53,    42,    73,    78,   190,   189,
-      84,   131,    63,   150,    -1,    -1,   122
+       5,     6,     7,     8,     9,    10,    66,    67,    68,    38,
+      39,    40,    54,    69,    70,    21,    22,    83,    83,    61,
+      71,    16,    17,    72,    73,    63,    64,     0,    86,    69,
+      70,    19,    26,    30,    32,    56,    32,    63,    83,    81,
+      11,    15,    12,    23,    83,    57,    83,    83,    59,    65,
+      85,    85,    13,    85,    87,    20,    24,    33,    25,    28,
+      83,    33,    14,   203,    83,    83,    26,    60,    58,    35,
+      34,    14,    35,    83,    83,    62,    65,    85,    79,    33,
+      83,    80,    37,    83,    43,    36,    42,    26,    41,    11,
+      73,    83,    83,    70,    78,    53,   188,    83,   187,   130,
+      -1,    63,   149,    -1,   121
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_uint8 yystos[] =
 {
-       0,     3,    18,    25,    29,    31,    54,    61,    82,    91,
-      92,    93,    94,    95,   115,   130,   131,   139,   140,   144,
-     160,    84,    84,    89,   116,   117,   119,    54,    84,   117,
-      55,   141,    62,   145,    84,     0,    92,    87,     4,     5,
-       6,     7,     8,     9,    10,    96,    97,    99,   102,    19,
-     120,   117,   118,    26,    30,    32,    32,    56,   142,    63,
-      11,    84,   106,   108,    15,    98,    12,   100,    84,   103,
-     105,    84,    23,   122,    27,    84,   125,   126,   128,    84,
-      86,    86,    57,    59,   143,    65,   154,   155,    88,   109,
-     106,   107,    86,    13,   101,   104,   105,    20,    24,    25,
-     123,   124,    28,   129,   126,   127,    33,    33,    35,    60,
-     124,   138,    66,    67,    68,    69,    70,    71,   146,   147,
-      84,   156,   158,    84,    86,    14,   110,    21,    22,   121,
-      84,    26,   129,    34,    58,    84,   129,    84,    14,   156,
-     157,    16,    17,    62,   111,   125,    35,    73,    74,   148,
-     149,   150,    16,    17,    72,   159,    63,    64,    65,   112,
-     113,    86,    80,   152,   148,    75,    76,    77,    78,    79,
-     151,    66,    67,    68,    69,    70,    71,   114,    33,    84,
-      81,   153,    84,    36,   132,    84,    84,    37,    43,   134,
-     136,    38,    39,    40,   133,    44,    45,    46,    47,    48,
-      49,    50,    51,    52,   137,   138,   134,   135,    41,    53,
-     129,    42,    26,    84
+       0,     3,    18,    25,    29,    31,    54,    61,    81,    90,
+      91,    92,    93,    94,   114,   129,   130,   138,   139,   143,
+     159,    83,    83,    88,   115,   116,   118,    54,    83,   116,
+      55,   140,    62,   144,    83,     0,    91,    86,     4,     5,
+       6,     7,     8,     9,    10,    95,    96,    98,   101,    19,
+     119,   116,   117,    26,    30,    32,    32,    56,   141,    63,
+      11,    83,   105,   107,    15,    97,    12,    99,    83,   102,
+     104,    83,    23,   121,    27,    83,   124,   125,   127,    83,
+      85,    85,    57,    59,   142,    65,   153,   154,    87,   108,
+     105,   106,    85,    13,   100,   103,   104,    20,    24,    25,
+     122,   123,    28,   128,   125,   126,    33,    33,    35,    60,
+     123,   137,    66,    67,    68,    69,    70,   145,   146,    83,
+     155,   157,    83,    85,    14,   109,    21,    22,   120,    83,
+      26,   128,    34,    58,    83,   128,    83,    14,   155,   156,
+      16,    17,    62,   110,   124,    35,    72,    73,   147,   148,
+     149,    16,    17,    71,   158,    63,    64,    65,   111,   112,
+      85,    79,   151,   147,    74,    75,    76,    77,    78,   150,
+      66,    67,    68,    69,    70,   113,    33,    83,    80,   152,
+      83,    36,   131,    83,    83,    37,    43,   133,   135,    38,
+      39,    40,   132,    44,    45,    46,    47,    48,    49,    50,
+      51,    52,   136,   137,   133,   134,    41,    53,   128,    42,
+      26,    83
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_uint8 yyr1[] =
 {
-       0,    90,    91,    92,    92,    93,    94,    94,    94,    94,
-      94,    94,    94,    94,    95,    95,    96,    96,    97,    97,
-      97,    98,    98,    99,    99,    99,   100,   100,   101,   101,
-     102,   102,   103,   104,   104,   105,   106,   107,   107,   108,
-     109,   109,   109,   110,   110,   110,   111,   111,   111,   112,
-     112,   113,   113,   113,   113,   114,   114,   114,   115,   116,
-     116,   117,   118,   118,   119,   120,   120,   121,   121,   122,
-     122,   123,   123,   124,   125,   125,   126,   127,   127,   128,
-     129,   129,   130,   131,   132,   132,   133,   133,   133,   134,
-     135,   135,   136,   137,   137,   137,   137,   137,   137,   137,
-     137,   137,   138,   138,   139,   140,   141,   141,   142,   142,
-     143,   143,   144,   145,   146,   146,   147,   147,   148,   148,
-     149,   150,   150,   151,   151,   151,   151,   151,   152,   152,
-     153,   153,   154,   154,   154,   154,   155,   155,   156,   157,
-     157,   158,   158,   159,   159,   160
+       0,    89,    90,    91,    91,    92,    93,    93,    93,    93,
+      93,    93,    93,    93,    94,    94,    95,    95,    96,    96,
+      96,    97,    97,    98,    98,    98,    99,    99,   100,   100,
+     101,   101,   102,   103,   103,   104,   105,   106,   106,   107,
+     108,   108,   108,   109,   109,   109,   110,   110,   110,   111,
+     111,   112,   112,   112,   113,   113,   113,   114,   115,   115,
+     116,   117,   117,   118,   119,   119,   120,   120,   121,   121,
+     122,   122,   123,   124,   124,   125,   126,   126,   127,   128,
+     128,   129,   130,   131,   131,   132,   132,   132,   133,   134,
+     134,   135,   136,   136,   136,   136,   136,   136,   136,   136,
+     136,   137,   137,   138,   139,   140,   140,   141,   141,   142,
+     142,   143,   144,   145,   145,   146,   146,   147,   147,   148,
+     149,   149,   150,   150,   150,   150,   150,   151,   151,   152,
+     152,   153,   153,   153,   154,   154,   155,   156,   156,   157,
+     157,   158,   158,   159
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
@@ -954,16 +953,16 @@ static const yytype_int8 yyr2[] =
        1,     0,     1,     1,     1,     1,     0,     2,     0,     1,
        2,     1,     2,     0,     1,     1,     2,     0,     1,     5,
        0,     2,     2,     0,     2,     2,     0,     2,     2,     0,
-       2,     2,     2,     2,     2,     0,     1,     3,     6,     1,
-       1,     2,     0,     1,     1,     0,     4,     1,     1,     0,
-       3,     0,     1,     3,     1,     1,     2,     0,     1,     1,
-       0,     1,     4,    13,     0,     5,     1,     1,     1,     2,
-       0,     1,     5,     1,     1,     1,     1,     1,     1,     1,
-       1,     1,     0,     1,     5,     6,     0,     4,     0,     4,
-       0,     3,     2,     4,     1,     1,     0,     5,     0,     2,
-       2,     1,     1,     1,     1,     1,     1,     1,     0,     2,
-       0,     2,     2,     2,     2,     2,     0,     2,     2,     0,
-       1,     3,     3,     1,     1,     2
+       2,     2,     2,     2,     0,     1,     3,     6,     1,     1,
+       2,     0,     1,     1,     0,     4,     1,     1,     0,     3,
+       0,     1,     3,     1,     1,     2,     0,     1,     1,     0,
+       1,     4,    13,     0,     5,     1,     1,     1,     2,     0,
+       1,     5,     1,     1,     1,     1,     1,     1,     1,     1,
+       1,     0,     1,     5,     6,     0,     4,     0,     4,     0,
+       3,     2,     4,     1,     1,     0,     5,     0,     2,     2,
+       1,     1,     1,     1,     1,     1,     1,     0,     2,     0,
+       2,     2,     2,     2,     0,     2,     2,     0,     1,     3,
+       3,     1,     1,     2
 };
 
 
@@ -1901,7 +1900,7 @@ yyreduce:
 			YYERROR;
 		}
 	   }
-#line 1905 "conffile.tab.c"
+#line 1904 "conffile.tab.c"
     break;
 
   case 15: /* cluster: crCLUSTER crSTRING cluster_file cluster_paths  */
@@ -1943,121 +1942,121 @@ yyreduce:
 			YYERROR;
 		}
 	   }
-#line 1947 "conffile.tab.c"
+#line 1946 "conffile.tab.c"
     break;
 
   case 16: /* cluster_type: cluster_useall cluster_opt_useall  */
 #line 305 "conffile.y"
                           { (yyval.cluster_type).t = (yyvsp[-1].cluster_useall); (yyval.cluster_type).ival = (yyvsp[0].cluster_opt_useall); }
-#line 1953 "conffile.tab.c"
+#line 1952 "conffile.tab.c"
     break;
 
   case 17: /* cluster_type: cluster_ch cluster_opt_repl cluster_opt_dynamic  */
 #line 307 "conffile.y"
                           { (yyval.cluster_type).t = (yyvsp[-2].cluster_ch); (yyval.cluster_type).ival = ((yyvsp[0].cluster_opt_dynamic) * 2) + ((yyvsp[-1].cluster_opt_repl) * 10); }
-#line 1959 "conffile.tab.c"
+#line 1958 "conffile.tab.c"
     break;
 
   case 18: /* cluster_useall: crFORWARD  */
 #line 310 "conffile.y"
                            { (yyval.cluster_useall) = FORWARD; }
-#line 1965 "conffile.tab.c"
+#line 1964 "conffile.tab.c"
     break;
 
   case 19: /* cluster_useall: crANY_OF  */
 #line 311 "conffile.y"
                                        { (yyval.cluster_useall) = ANYOF; }
-#line 1971 "conffile.tab.c"
+#line 1970 "conffile.tab.c"
     break;
 
   case 20: /* cluster_useall: crFAILOVER  */
 #line 312 "conffile.y"
                                        { (yyval.cluster_useall) = FAILOVER; }
-#line 1977 "conffile.tab.c"
+#line 1976 "conffile.tab.c"
     break;
 
   case 21: /* cluster_opt_useall: %empty  */
 #line 315 "conffile.y"
                              { (yyval.cluster_opt_useall) = 0; }
-#line 1983 "conffile.tab.c"
+#line 1982 "conffile.tab.c"
     break;
 
   case 22: /* cluster_opt_useall: crUSEALL  */
 #line 316 "conffile.y"
                                              { (yyval.cluster_opt_useall) = 1; }
-#line 1989 "conffile.tab.c"
+#line 1988 "conffile.tab.c"
     break;
 
   case 23: /* cluster_ch: crCARBON_CH  */
 #line 319 "conffile.y"
                             { (yyval.cluster_ch) = CARBON_CH; }
-#line 1995 "conffile.tab.c"
+#line 1994 "conffile.tab.c"
     break;
 
   case 24: /* cluster_ch: crFNV1A_CH  */
 #line 320 "conffile.y"
                                     { (yyval.cluster_ch) = FNV1A_CH; }
-#line 2001 "conffile.tab.c"
+#line 2000 "conffile.tab.c"
     break;
 
   case 25: /* cluster_ch: crJUMP_FNV1A_CH  */
 #line 321 "conffile.y"
                                     { (yyval.cluster_ch) = JUMP_CH; }
-#line 2007 "conffile.tab.c"
+#line 2006 "conffile.tab.c"
     break;
 
   case 26: /* cluster_opt_repl: %empty  */
 #line 324 "conffile.y"
                                               { (yyval.cluster_opt_repl) = 1; }
-#line 2013 "conffile.tab.c"
+#line 2012 "conffile.tab.c"
     break;
 
   case 27: /* cluster_opt_repl: crREPLICATION crINTVAL  */
 #line 325 "conffile.y"
                                                               { (yyval.cluster_opt_repl) = (yyvsp[0].crINTVAL); }
-#line 2019 "conffile.tab.c"
+#line 2018 "conffile.tab.c"
     break;
 
   case 28: /* cluster_opt_dynamic: %empty  */
 #line 328 "conffile.y"
                                { (yyval.cluster_opt_dynamic) = 0; }
-#line 2025 "conffile.tab.c"
+#line 2024 "conffile.tab.c"
     break;
 
   case 29: /* cluster_opt_dynamic: crDYNAMIC  */
 #line 329 "conffile.y"
                                                { (yyval.cluster_opt_dynamic) = 1; }
-#line 2031 "conffile.tab.c"
+#line 2030 "conffile.tab.c"
     break;
 
   case 30: /* cluster_file: crFILE crIP  */
 #line 332 "conffile.y"
                           { (yyval.cluster_file).t = FILELOGIP; (yyval.cluster_file).ival = 0; }
-#line 2037 "conffile.tab.c"
+#line 2036 "conffile.tab.c"
     break;
 
   case 31: /* cluster_file: crFILE  */
 #line 333 "conffile.y"
                                       { (yyval.cluster_file).t = FILELOG; (yyval.cluster_file).ival = 0; }
-#line 2043 "conffile.tab.c"
+#line 2042 "conffile.tab.c"
     break;
 
   case 32: /* cluster_paths: cluster_path cluster_opt_path  */
 #line 336 "conffile.y"
                                                    { (yyvsp[-1].cluster_path)->next = (yyvsp[0].cluster_opt_path); (yyval.cluster_paths) = (yyvsp[-1].cluster_path); }
-#line 2049 "conffile.tab.c"
+#line 2048 "conffile.tab.c"
     break;
 
   case 33: /* cluster_opt_path: %empty  */
 #line 338 "conffile.y"
                                { (yyval.cluster_opt_path) = NULL; }
-#line 2055 "conffile.tab.c"
+#line 2054 "conffile.tab.c"
     break;
 
   case 34: /* cluster_opt_path: cluster_path  */
 #line 339 "conffile.y"
                                                { (yyval.cluster_opt_path) = (yyvsp[0].cluster_path); }
-#line 2061 "conffile.tab.c"
+#line 2060 "conffile.tab.c"
     break;
 
   case 35: /* cluster_path: crSTRING  */
@@ -2079,25 +2078,25 @@ yyreduce:
 				ret->next = NULL;
 				(yyval.cluster_path) = ret;
 			}
-#line 2083 "conffile.tab.c"
+#line 2082 "conffile.tab.c"
     break;
 
   case 36: /* cluster_hosts: cluster_host cluster_opt_host  */
 #line 361 "conffile.y"
                                                    { (yyvsp[-1].cluster_host)->next = (yyvsp[0].cluster_opt_host); (yyval.cluster_hosts) = (yyvsp[-1].cluster_host); }
-#line 2089 "conffile.tab.c"
+#line 2088 "conffile.tab.c"
     break;
 
   case 37: /* cluster_opt_host: %empty  */
 #line 363 "conffile.y"
                                 { (yyval.cluster_opt_host) = NULL; }
-#line 2095 "conffile.tab.c"
+#line 2094 "conffile.tab.c"
     break;
 
   case 38: /* cluster_opt_host: cluster_hosts  */
 #line 364 "conffile.y"
                                                 { (yyval.cluster_opt_host) = (yyvsp[0].cluster_hosts); }
-#line 2101 "conffile.tab.c"
+#line 2100 "conffile.tab.c"
     break;
 
   case 39: /* cluster_host: crSTRING cluster_opt_instance cluster_opt_proto cluster_opt_type cluster_opt_transport  */
@@ -2120,19 +2119,19 @@ yyreduce:
 				ret->next = NULL;
 				(yyval.cluster_host) = ret;
 			  }
-#line 2124 "conffile.tab.c"
+#line 2123 "conffile.tab.c"
     break;
 
   case 40: /* cluster_opt_instance: %empty  */
 #line 388 "conffile.y"
                                          { (yyval.cluster_opt_instance) = NULL; }
-#line 2130 "conffile.tab.c"
+#line 2129 "conffile.tab.c"
     break;
 
   case 41: /* cluster_opt_instance: '=' crSTRING  */
 #line 389 "conffile.y"
                                                              { (yyval.cluster_opt_instance) = (yyvsp[0].crSTRING); }
-#line 2136 "conffile.tab.c"
+#line 2135 "conffile.tab.c"
     break;
 
   case 42: /* cluster_opt_instance: '=' crINTVAL  */
@@ -2145,43 +2144,43 @@ yyreduce:
 						}
 						snprintf((yyval.cluster_opt_instance), 12, "%d", (yyvsp[0].crINTVAL));
 					}
-#line 2149 "conffile.tab.c"
+#line 2148 "conffile.tab.c"
     break;
 
   case 43: /* cluster_opt_proto: %empty  */
 #line 400 "conffile.y"
                                  { (yyval.cluster_opt_proto) = CON_TCP; }
-#line 2155 "conffile.tab.c"
+#line 2154 "conffile.tab.c"
     break;
 
   case 44: /* cluster_opt_proto: crPROTO crUDP  */
 #line 401 "conffile.y"
                                                  { (yyval.cluster_opt_proto) = CON_UDP; }
-#line 2161 "conffile.tab.c"
+#line 2160 "conffile.tab.c"
     break;
 
   case 45: /* cluster_opt_proto: crPROTO crTCP  */
 #line 402 "conffile.y"
                                                  { (yyval.cluster_opt_proto) = CON_TCP; }
-#line 2167 "conffile.tab.c"
+#line 2166 "conffile.tab.c"
     break;
 
   case 46: /* cluster_opt_type: %empty  */
 #line 405 "conffile.y"
                                       { (yyval.cluster_opt_type) = T_LINEMODE; }
-#line 2173 "conffile.tab.c"
+#line 2172 "conffile.tab.c"
     break;
 
   case 47: /* cluster_opt_type: crTYPE crLINEMODE  */
 #line 406 "conffile.y"
                                                       { (yyval.cluster_opt_type) = T_LINEMODE; }
-#line 2179 "conffile.tab.c"
+#line 2178 "conffile.tab.c"
     break;
 
   case 48: /* cluster_opt_type: crTYPE crSYSLOGMODE  */
 #line 407 "conffile.y"
                                                       { (yyval.cluster_opt_type) = T_SYSLOGMODE; }
-#line 2185 "conffile.tab.c"
+#line 2184 "conffile.tab.c"
     break;
 
   case 49: /* cluster_opt_transport: %empty  */
@@ -2197,7 +2196,7 @@ yyreduce:
 						(yyval.cluster_opt_transport)->mtlspemcert = NULL;
 						(yyval.cluster_opt_transport)->mtlspemkey = NULL;
 					 }
-#line 2201 "conffile.tab.c"
+#line 2200 "conffile.tab.c"
     break;
 
   case 50: /* cluster_opt_transport: cluster_transport_trans cluster_transport_opt_ssl  */
@@ -2218,13 +2217,13 @@ yyreduce:
 							(yyval.cluster_opt_transport) = (yyvsp[0].cluster_transport_opt_ssl);
 						}
 					 }
-#line 2222 "conffile.tab.c"
+#line 2221 "conffile.tab.c"
     break;
 
   case 51: /* cluster_transport_trans: crTRANSPORT crPLAIN  */
 #line 441 "conffile.y"
                                               { (yyval.cluster_transport_trans) = W_PLAIN; }
-#line 2228 "conffile.tab.c"
+#line 2227 "conffile.tab.c"
     break;
 
   case 52: /* cluster_transport_trans: crTRANSPORT crGZIP  */
@@ -2239,7 +2238,7 @@ yyreduce:
 							YYERROR;
 #endif
 					    }
-#line 2243 "conffile.tab.c"
+#line 2242 "conffile.tab.c"
     break;
 
   case 53: /* cluster_transport_trans: crTRANSPORT crLZ4  */
@@ -2254,26 +2253,11 @@ yyreduce:
 							YYERROR;
 #endif
 					    }
-#line 2258 "conffile.tab.c"
+#line 2257 "conffile.tab.c"
     break;
 
-  case 54: /* cluster_transport_trans: crTRANSPORT crSNAPPY  */
-#line 462 "conffile.y"
-                                                                      {
-#ifdef HAVE_SNAPPY
-							(yyval.cluster_transport_trans) = W_SNAPPY;
-#else
-							router_yyerror(&yylloc, yyscanner, rtr,
-								ralloc, palloc,
-								"feature snappy not compiled in");
-							YYERROR;
-#endif
-					    }
-#line 2273 "conffile.tab.c"
-    break;
-
-  case 55: /* cluster_transport_opt_ssl: %empty  */
-#line 474 "conffile.y"
+  case 54: /* cluster_transport_opt_ssl: %empty  */
+#line 464 "conffile.y"
                                                  {
 							if (((yyval.cluster_transport_opt_ssl) = ra_malloc(palloc,
 									sizeof(struct _rcptr_trsp))) == NULL)
@@ -2285,11 +2269,11 @@ yyreduce:
 							(yyval.cluster_transport_opt_ssl)->mtlspemcert = NULL;
 							(yyval.cluster_transport_opt_ssl)->mtlspemkey = NULL;
 						 }
-#line 2289 "conffile.tab.c"
+#line 2273 "conffile.tab.c"
     break;
 
-  case 56: /* cluster_transport_opt_ssl: crSSL  */
-#line 486 "conffile.y"
+  case 55: /* cluster_transport_opt_ssl: crSSL  */
+#line 476 "conffile.y"
                                                  {
 #ifdef HAVE_SSL
 							if (((yyval.cluster_transport_opt_ssl) = ra_malloc(palloc,
@@ -2308,11 +2292,11 @@ yyreduce:
 							YYERROR;
 #endif
 					     }
-#line 2312 "conffile.tab.c"
+#line 2296 "conffile.tab.c"
     break;
 
-  case 57: /* cluster_transport_opt_ssl: crMTLS crSTRING crSTRING  */
-#line 505 "conffile.y"
+  case 56: /* cluster_transport_opt_ssl: crMTLS crSTRING crSTRING  */
+#line 495 "conffile.y"
                                                  {
 #ifdef HAVE_SSL
 							if (((yyval.cluster_transport_opt_ssl) = ra_malloc(palloc,
@@ -2331,11 +2315,11 @@ yyreduce:
 							YYERROR;
 #endif
 					     }
-#line 2335 "conffile.tab.c"
+#line 2319 "conffile.tab.c"
     break;
 
-  case 58: /* match: crMATCH match_exprs match_opt_validate match_opt_route match_opt_send_to match_opt_stop  */
-#line 529 "conffile.y"
+  case 57: /* match: crMATCH match_exprs match_opt_validate match_opt_route match_opt_send_to match_opt_stop  */
+#line 519 "conffile.y"
          {
 	 	/* each expr comes with an allocated route, populate it */
 		struct _maexpr *we;
@@ -2387,11 +2371,11 @@ yyreduce:
 			}
 		}
 	 }
-#line 2391 "conffile.tab.c"
+#line 2375 "conffile.tab.c"
     break;
 
-  case 59: /* match_exprs: '*'  */
-#line 583 "conffile.y"
+  case 58: /* match_exprs: '*'  */
+#line 573 "conffile.y"
                    {
 			if (((yyval.match_exprs) = ra_malloc(palloc, sizeof(struct _maexpr))) == NULL) {
 				logerr("out of memory\n");
@@ -2403,35 +2387,35 @@ yyreduce:
 			(yyval.match_exprs)->drop = 0;
 			(yyval.match_exprs)->next = NULL;
 		   }
-#line 2407 "conffile.tab.c"
+#line 2391 "conffile.tab.c"
     break;
 
-  case 60: /* match_exprs: match_exprs2  */
-#line 594 "conffile.y"
+  case 59: /* match_exprs: match_exprs2  */
+#line 584 "conffile.y"
                                   { (yyval.match_exprs) = (yyvsp[0].match_exprs2); }
-#line 2413 "conffile.tab.c"
+#line 2397 "conffile.tab.c"
     break;
 
-  case 61: /* match_exprs2: match_expr match_opt_expr  */
-#line 597 "conffile.y"
+  case 60: /* match_exprs2: match_expr match_opt_expr  */
+#line 587 "conffile.y"
                                               { (yyvsp[-1].match_expr)->next = (yyvsp[0].match_opt_expr); (yyval.match_exprs2) = (yyvsp[-1].match_expr); }
-#line 2419 "conffile.tab.c"
+#line 2403 "conffile.tab.c"
     break;
 
-  case 62: /* match_opt_expr: %empty  */
-#line 599 "conffile.y"
+  case 61: /* match_opt_expr: %empty  */
+#line 589 "conffile.y"
                              { (yyval.match_opt_expr) = NULL; }
-#line 2425 "conffile.tab.c"
+#line 2409 "conffile.tab.c"
     break;
 
-  case 63: /* match_opt_expr: match_exprs2  */
-#line 600 "conffile.y"
+  case 62: /* match_opt_expr: match_exprs2  */
+#line 590 "conffile.y"
                                          { (yyval.match_opt_expr) = (yyvsp[0].match_exprs2); }
-#line 2431 "conffile.tab.c"
+#line 2415 "conffile.tab.c"
     break;
 
-  case 64: /* match_expr: crSTRING  */
-#line 604 "conffile.y"
+  case 63: /* match_expr: crSTRING  */
+#line 594 "conffile.y"
                   {
 			char *err;
 			if (((yyval.match_expr) = ra_malloc(palloc, sizeof(struct _maexpr))) == NULL) {
@@ -2448,17 +2432,17 @@ yyreduce:
 			(yyval.match_expr)->drop = 0;
 			(yyval.match_expr)->next = NULL;
 		  }
-#line 2452 "conffile.tab.c"
+#line 2436 "conffile.tab.c"
     break;
 
-  case 65: /* match_opt_validate: %empty  */
-#line 622 "conffile.y"
+  case 64: /* match_opt_validate: %empty  */
+#line 612 "conffile.y"
                     { (yyval.match_opt_validate) = NULL; }
-#line 2458 "conffile.tab.c"
+#line 2442 "conffile.tab.c"
     break;
 
-  case 66: /* match_opt_validate: crVALIDATE crSTRING crELSE match_log_or_drop  */
-#line 624 "conffile.y"
+  case 65: /* match_opt_validate: crVALIDATE crSTRING crELSE match_log_or_drop  */
+#line 614 "conffile.y"
                                   {
 					char *err;
 					if (((yyval.match_opt_validate) = ra_malloc(palloc, sizeof(struct _maexpr))) == NULL) {
@@ -2475,53 +2459,53 @@ yyreduce:
 					(yyval.match_opt_validate)->drop = (yyvsp[0].match_log_or_drop);
 					(yyval.match_opt_validate)->next = NULL;
 				  }
-#line 2479 "conffile.tab.c"
+#line 2463 "conffile.tab.c"
     break;
 
-  case 67: /* match_log_or_drop: crLOG  */
-#line 642 "conffile.y"
+  case 66: /* match_log_or_drop: crLOG  */
+#line 632 "conffile.y"
                           { (yyval.match_log_or_drop) = 0; }
-#line 2485 "conffile.tab.c"
+#line 2469 "conffile.tab.c"
     break;
 
-  case 68: /* match_log_or_drop: crDROP  */
-#line 643 "conffile.y"
+  case 67: /* match_log_or_drop: crDROP  */
+#line 633 "conffile.y"
                                           { (yyval.match_log_or_drop) = 1; }
-#line 2491 "conffile.tab.c"
+#line 2475 "conffile.tab.c"
     break;
 
-  case 69: /* match_opt_route: %empty  */
-#line 646 "conffile.y"
+  case 68: /* match_opt_route: %empty  */
+#line 636 "conffile.y"
                  { (yyval.match_opt_route) = NULL; }
-#line 2497 "conffile.tab.c"
+#line 2481 "conffile.tab.c"
     break;
 
-  case 70: /* match_opt_route: crROUTE crUSING crSTRING  */
-#line 647 "conffile.y"
+  case 69: /* match_opt_route: crROUTE crUSING crSTRING  */
+#line 637 "conffile.y"
                                                             { (yyval.match_opt_route) = (yyvsp[0].crSTRING); }
-#line 2503 "conffile.tab.c"
+#line 2487 "conffile.tab.c"
     break;
 
-  case 71: /* match_opt_send_to: %empty  */
-#line 650 "conffile.y"
+  case 70: /* match_opt_send_to: %empty  */
+#line 640 "conffile.y"
                    { (yyval.match_opt_send_to) = NULL; }
-#line 2509 "conffile.tab.c"
+#line 2493 "conffile.tab.c"
     break;
 
-  case 72: /* match_opt_send_to: match_send_to  */
-#line 651 "conffile.y"
+  case 71: /* match_opt_send_to: match_send_to  */
+#line 641 "conffile.y"
                                                  { (yyval.match_opt_send_to) = (yyvsp[0].match_send_to); }
-#line 2515 "conffile.tab.c"
+#line 2499 "conffile.tab.c"
     break;
 
-  case 73: /* match_send_to: crSEND crTO match_dsts  */
-#line 654 "conffile.y"
+  case 72: /* match_send_to: crSEND crTO match_dsts  */
+#line 644 "conffile.y"
                                             { (yyval.match_send_to) = (yyvsp[0].match_dsts); }
-#line 2521 "conffile.tab.c"
+#line 2505 "conffile.tab.c"
     break;
 
-  case 74: /* match_dsts: crBLACKHOLE  */
-#line 658 "conffile.y"
+  case 73: /* match_dsts: crBLACKHOLE  */
+#line 648 "conffile.y"
                   {
 			if (((yyval.match_dsts) = ra_malloc(ralloc, sizeof(destinations))) == NULL) {
 				logerr("out of memory\n");
@@ -2531,35 +2515,35 @@ yyreduce:
 				YYABORT;
 			(yyval.match_dsts)->next = NULL;
 		  }
-#line 2535 "conffile.tab.c"
+#line 2519 "conffile.tab.c"
     break;
 
-  case 75: /* match_dsts: match_dsts2  */
-#line 667 "conffile.y"
+  case 74: /* match_dsts: match_dsts2  */
+#line 657 "conffile.y"
                                 { (yyval.match_dsts) = (yyvsp[0].match_dsts2); }
-#line 2541 "conffile.tab.c"
+#line 2525 "conffile.tab.c"
     break;
 
-  case 76: /* match_dsts2: match_dst match_opt_dst  */
-#line 670 "conffile.y"
+  case 75: /* match_dsts2: match_dst match_opt_dst  */
+#line 660 "conffile.y"
                                            { (yyvsp[-1].match_dst)->next = (yyvsp[0].match_opt_dst); (yyval.match_dsts2) = (yyvsp[-1].match_dst); }
-#line 2547 "conffile.tab.c"
+#line 2531 "conffile.tab.c"
     break;
 
-  case 77: /* match_opt_dst: %empty  */
-#line 672 "conffile.y"
+  case 76: /* match_opt_dst: %empty  */
+#line 662 "conffile.y"
                            { (yyval.match_opt_dst) = NULL; }
-#line 2553 "conffile.tab.c"
+#line 2537 "conffile.tab.c"
     break;
 
-  case 78: /* match_opt_dst: match_dsts2  */
-#line 673 "conffile.y"
+  case 77: /* match_opt_dst: match_dsts2  */
+#line 663 "conffile.y"
                                        { (yyval.match_opt_dst) = (yyvsp[0].match_dsts2); }
-#line 2559 "conffile.tab.c"
+#line 2543 "conffile.tab.c"
     break;
 
-  case 79: /* match_dst: crSTRING  */
-#line 677 "conffile.y"
+  case 78: /* match_dst: crSTRING  */
+#line 667 "conffile.y"
                  {
 			char *err;
 			if (((yyval.match_dst) = ra_malloc(ralloc, sizeof(destinations))) == NULL) {
@@ -2573,23 +2557,23 @@ yyreduce:
 			}
 			(yyval.match_dst)->next = NULL;
 		 }
-#line 2577 "conffile.tab.c"
+#line 2561 "conffile.tab.c"
     break;
 
-  case 80: /* match_opt_stop: %empty  */
-#line 692 "conffile.y"
+  case 79: /* match_opt_stop: %empty  */
+#line 682 "conffile.y"
                        { (yyval.match_opt_stop) = 0; }
-#line 2583 "conffile.tab.c"
+#line 2567 "conffile.tab.c"
     break;
 
-  case 81: /* match_opt_stop: crSTOP  */
-#line 693 "conffile.y"
+  case 80: /* match_opt_stop: crSTOP  */
+#line 683 "conffile.y"
                                    { (yyval.match_opt_stop) = 1; }
-#line 2589 "conffile.tab.c"
+#line 2573 "conffile.tab.c"
     break;
 
-  case 82: /* rewrite: crREWRITE crSTRING crINTO crSTRING  */
-#line 699 "conffile.y"
+  case 81: /* rewrite: crREWRITE crSTRING crINTO crSTRING  */
+#line 689 "conffile.y"
            {
 		char *err;
 		route *r = NULL;
@@ -2630,11 +2614,11 @@ yyreduce:
 			YYERROR;
 		}
 	   }
-#line 2634 "conffile.tab.c"
+#line 2618 "conffile.tab.c"
     break;
 
-  case 83: /* aggregate: crAGGREGATE match_exprs2 crEVERY crINTVAL crSECONDS crEXPIRE crAFTER crINTVAL crSECONDS aggregate_opt_timestamp aggregate_computes aggregate_opt_send_to match_opt_stop  */
-#line 749 "conffile.y"
+  case 82: /* aggregate: crAGGREGATE match_exprs2 crEVERY crINTVAL crSECONDS crEXPIRE crAFTER crINTVAL crSECONDS aggregate_opt_timestamp aggregate_computes aggregate_opt_send_to match_opt_stop  */
+#line 739 "conffile.y"
                  {
 		 	cluster *w;
 			aggregator *a;
@@ -2718,59 +2702,59 @@ yyreduce:
 			if ((yyvsp[-1].aggregate_opt_send_to) != NULL)
 				router_add_stubroute(rtr, AGGRSTUB, w, (yyvsp[-1].aggregate_opt_send_to));
 		 }
-#line 2722 "conffile.tab.c"
+#line 2706 "conffile.tab.c"
     break;
 
-  case 84: /* aggregate_opt_timestamp: %empty  */
-#line 834 "conffile.y"
+  case 83: /* aggregate_opt_timestamp: %empty  */
+#line 824 "conffile.y"
                          { (yyval.aggregate_opt_timestamp) = TS_END; }
-#line 2728 "conffile.tab.c"
+#line 2712 "conffile.tab.c"
     break;
 
-  case 85: /* aggregate_opt_timestamp: crTIMESTAMP crAT aggregate_ts_when crOF crBUCKET  */
-#line 837 "conffile.y"
+  case 84: /* aggregate_opt_timestamp: crTIMESTAMP crAT aggregate_ts_when crOF crBUCKET  */
+#line 827 "conffile.y"
                                            { (yyval.aggregate_opt_timestamp) = (yyvsp[-2].aggregate_ts_when); }
-#line 2734 "conffile.tab.c"
+#line 2718 "conffile.tab.c"
     break;
 
-  case 86: /* aggregate_ts_when: crSTART  */
-#line 840 "conffile.y"
+  case 85: /* aggregate_ts_when: crSTART  */
+#line 830 "conffile.y"
                             { (yyval.aggregate_ts_when) = TS_START; }
-#line 2740 "conffile.tab.c"
+#line 2724 "conffile.tab.c"
     break;
 
-  case 87: /* aggregate_ts_when: crMIDDLE  */
-#line 841 "conffile.y"
+  case 86: /* aggregate_ts_when: crMIDDLE  */
+#line 831 "conffile.y"
                                             { (yyval.aggregate_ts_when) = TS_MIDDLE; }
-#line 2746 "conffile.tab.c"
+#line 2730 "conffile.tab.c"
     break;
 
-  case 88: /* aggregate_ts_when: crEND  */
-#line 842 "conffile.y"
+  case 87: /* aggregate_ts_when: crEND  */
+#line 832 "conffile.y"
                                             { (yyval.aggregate_ts_when) = TS_END; }
-#line 2752 "conffile.tab.c"
+#line 2736 "conffile.tab.c"
     break;
 
-  case 89: /* aggregate_computes: aggregate_compute aggregate_opt_compute  */
-#line 846 "conffile.y"
+  case 88: /* aggregate_computes: aggregate_compute aggregate_opt_compute  */
+#line 836 "conffile.y"
                                   { (yyvsp[-1].aggregate_compute)->next = (yyvsp[0].aggregate_opt_compute); (yyval.aggregate_computes) = (yyvsp[-1].aggregate_compute); }
-#line 2758 "conffile.tab.c"
+#line 2742 "conffile.tab.c"
     break;
 
-  case 90: /* aggregate_opt_compute: %empty  */
-#line 849 "conffile.y"
+  case 89: /* aggregate_opt_compute: %empty  */
+#line 839 "conffile.y"
                                           { (yyval.aggregate_opt_compute) = NULL; }
-#line 2764 "conffile.tab.c"
+#line 2748 "conffile.tab.c"
     break;
 
-  case 91: /* aggregate_opt_compute: aggregate_computes  */
-#line 850 "conffile.y"
+  case 90: /* aggregate_opt_compute: aggregate_computes  */
+#line 840 "conffile.y"
                                                               { (yyval.aggregate_opt_compute) = (yyvsp[0].aggregate_computes); }
-#line 2770 "conffile.tab.c"
+#line 2754 "conffile.tab.c"
     break;
 
-  case 92: /* aggregate_compute: crCOMPUTE aggregate_comp_type crWRITE crTO crSTRING  */
-#line 854 "conffile.y"
+  case 91: /* aggregate_compute: crCOMPUTE aggregate_comp_type crWRITE crTO crSTRING  */
+#line 844 "conffile.y"
                                  {
 					(yyval.aggregate_compute) = ra_malloc(palloc, sizeof(struct _agcomp));
 					if ((yyval.aggregate_compute) == NULL) {
@@ -2782,47 +2766,47 @@ yyreduce:
 					(yyval.aggregate_compute)->metric = (yyvsp[0].crSTRING);
 					(yyval.aggregate_compute)->next = NULL;
 				 }
-#line 2786 "conffile.tab.c"
+#line 2770 "conffile.tab.c"
     break;
 
-  case 93: /* aggregate_comp_type: crSUM  */
-#line 867 "conffile.y"
+  case 92: /* aggregate_comp_type: crSUM  */
+#line 857 "conffile.y"
                                   { (yyval.aggregate_comp_type).ctype = SUM; }
-#line 2792 "conffile.tab.c"
+#line 2776 "conffile.tab.c"
     break;
 
-  case 94: /* aggregate_comp_type: crCOUNT  */
-#line 868 "conffile.y"
+  case 93: /* aggregate_comp_type: crCOUNT  */
+#line 858 "conffile.y"
                                                   { (yyval.aggregate_comp_type).ctype = CNT; }
-#line 2798 "conffile.tab.c"
+#line 2782 "conffile.tab.c"
     break;
 
-  case 95: /* aggregate_comp_type: crMAX  */
-#line 869 "conffile.y"
+  case 94: /* aggregate_comp_type: crMAX  */
+#line 859 "conffile.y"
                                                   { (yyval.aggregate_comp_type).ctype = MAX; }
-#line 2804 "conffile.tab.c"
+#line 2788 "conffile.tab.c"
     break;
 
-  case 96: /* aggregate_comp_type: crMIN  */
-#line 870 "conffile.y"
+  case 95: /* aggregate_comp_type: crMIN  */
+#line 860 "conffile.y"
                                                   { (yyval.aggregate_comp_type).ctype = MIN; }
-#line 2810 "conffile.tab.c"
+#line 2794 "conffile.tab.c"
     break;
 
-  case 97: /* aggregate_comp_type: crAVERAGE  */
-#line 871 "conffile.y"
+  case 96: /* aggregate_comp_type: crAVERAGE  */
+#line 861 "conffile.y"
                                                   { (yyval.aggregate_comp_type).ctype = AVG; }
-#line 2816 "conffile.tab.c"
+#line 2800 "conffile.tab.c"
     break;
 
-  case 98: /* aggregate_comp_type: crMEDIAN  */
-#line 872 "conffile.y"
+  case 97: /* aggregate_comp_type: crMEDIAN  */
+#line 862 "conffile.y"
                                                   { (yyval.aggregate_comp_type).ctype = MEDN; }
-#line 2822 "conffile.tab.c"
+#line 2806 "conffile.tab.c"
     break;
 
-  case 99: /* aggregate_comp_type: crPERCENTILE  */
-#line 874 "conffile.y"
+  case 98: /* aggregate_comp_type: crPERCENTILE  */
+#line 864 "conffile.y"
                                    {
 				    if ((yyvsp[0].crPERCENTILE) < 1 || (yyvsp[0].crPERCENTILE) > 99) {
 						router_yyerror(&yylloc, yyscanner, rtr, ralloc, palloc,
@@ -2832,35 +2816,35 @@ yyreduce:
 				   	(yyval.aggregate_comp_type).ctype = PCTL;
 					(yyval.aggregate_comp_type).pctl = (unsigned char)(yyvsp[0].crPERCENTILE);
 				   }
-#line 2836 "conffile.tab.c"
+#line 2820 "conffile.tab.c"
     break;
 
-  case 100: /* aggregate_comp_type: crVARIANCE  */
-#line 883 "conffile.y"
+  case 99: /* aggregate_comp_type: crVARIANCE  */
+#line 873 "conffile.y"
                                                   { (yyval.aggregate_comp_type).ctype = VAR; }
-#line 2842 "conffile.tab.c"
+#line 2826 "conffile.tab.c"
     break;
 
-  case 101: /* aggregate_comp_type: crSTDDEV  */
-#line 884 "conffile.y"
+  case 100: /* aggregate_comp_type: crSTDDEV  */
+#line 874 "conffile.y"
                                                   { (yyval.aggregate_comp_type).ctype = SDEV; }
-#line 2848 "conffile.tab.c"
+#line 2832 "conffile.tab.c"
     break;
 
-  case 102: /* aggregate_opt_send_to: %empty  */
-#line 887 "conffile.y"
+  case 101: /* aggregate_opt_send_to: %empty  */
+#line 877 "conffile.y"
                                      { (yyval.aggregate_opt_send_to) = NULL; }
-#line 2854 "conffile.tab.c"
+#line 2838 "conffile.tab.c"
     break;
 
-  case 103: /* aggregate_opt_send_to: match_send_to  */
-#line 888 "conffile.y"
+  case 102: /* aggregate_opt_send_to: match_send_to  */
+#line 878 "conffile.y"
                                                          { (yyval.aggregate_opt_send_to) = (yyvsp[0].match_send_to); }
-#line 2860 "conffile.tab.c"
+#line 2844 "conffile.tab.c"
     break;
 
-  case 104: /* send: crSEND crSTATISTICS crTO match_dsts match_opt_stop  */
-#line 894 "conffile.y"
+  case 103: /* send: crSEND crSTATISTICS crTO match_dsts match_opt_stop  */
+#line 884 "conffile.y"
         {
 		char *err = router_set_statistics(rtr, (yyvsp[-1].match_dsts));
 		if (err != NULL) {
@@ -2871,11 +2855,11 @@ yyreduce:
 				"removed in a future version, use 'statistics send to ...' "
 				"instead\n");
 	}
-#line 2875 "conffile.tab.c"
+#line 2859 "conffile.tab.c"
     break;
 
-  case 105: /* statistics: crSTATISTICS statistics_opt_interval statistics_opt_counters statistics_opt_prefix aggregate_opt_send_to match_opt_stop  */
-#line 914 "conffile.y"
+  case 104: /* statistics: crSTATISTICS statistics_opt_interval statistics_opt_counters statistics_opt_prefix aggregate_opt_send_to match_opt_stop  */
+#line 904 "conffile.y"
                   {
 		  	char *err;
 		  	err = router_set_collectorvals(rtr, (yyvsp[-4].statistics_opt_interval), (yyvsp[-2].statistics_opt_prefix), (yyvsp[-3].statistics_opt_counters));
@@ -2893,17 +2877,17 @@ yyreduce:
 				}
 			}
 		  }
-#line 2897 "conffile.tab.c"
+#line 2881 "conffile.tab.c"
     break;
 
-  case 106: /* statistics_opt_interval: %empty  */
-#line 933 "conffile.y"
+  case 105: /* statistics_opt_interval: %empty  */
+#line 923 "conffile.y"
                          { (yyval.statistics_opt_interval) = -1; }
-#line 2903 "conffile.tab.c"
+#line 2887 "conffile.tab.c"
     break;
 
-  case 107: /* statistics_opt_interval: crSUBMIT crEVERY crINTVAL crSECONDS  */
-#line 935 "conffile.y"
+  case 106: /* statistics_opt_interval: crSUBMIT crEVERY crINTVAL crSECONDS  */
+#line 925 "conffile.y"
                                            {
 					   	if ((yyvsp[-1].crINTVAL) <= 0) {
 							router_yyerror(&yylloc, yyscanner, rtr,
@@ -2912,35 +2896,35 @@ yyreduce:
 						}
 						(yyval.statistics_opt_interval) = (yyvsp[-1].crINTVAL);
 					   }
-#line 2916 "conffile.tab.c"
+#line 2900 "conffile.tab.c"
     break;
 
-  case 108: /* statistics_opt_counters: %empty  */
-#line 945 "conffile.y"
+  case 107: /* statistics_opt_counters: %empty  */
+#line 935 "conffile.y"
                                                                { (yyval.statistics_opt_counters) = CUM; }
-#line 2922 "conffile.tab.c"
+#line 2906 "conffile.tab.c"
     break;
 
-  case 109: /* statistics_opt_counters: crRESET crCOUNTERS crAFTER crINTERVAL  */
-#line 946 "conffile.y"
+  case 108: /* statistics_opt_counters: crRESET crCOUNTERS crAFTER crINTERVAL  */
+#line 936 "conffile.y"
                                                                                    { (yyval.statistics_opt_counters) = SUB; }
-#line 2928 "conffile.tab.c"
+#line 2912 "conffile.tab.c"
     break;
 
-  case 110: /* statistics_opt_prefix: %empty  */
-#line 949 "conffile.y"
+  case 109: /* statistics_opt_prefix: %empty  */
+#line 939 "conffile.y"
                                                         { (yyval.statistics_opt_prefix) = NULL; }
-#line 2934 "conffile.tab.c"
+#line 2918 "conffile.tab.c"
     break;
 
-  case 111: /* statistics_opt_prefix: crPREFIX crWITH crSTRING  */
-#line 950 "conffile.y"
+  case 110: /* statistics_opt_prefix: crPREFIX crWITH crSTRING  */
+#line 940 "conffile.y"
                                                                             { (yyval.statistics_opt_prefix) = (yyvsp[0].crSTRING); }
-#line 2940 "conffile.tab.c"
+#line 2924 "conffile.tab.c"
     break;
 
-  case 112: /* listen: crLISTEN listener  */
-#line 956 "conffile.y"
+  case 111: /* listen: crLISTEN listener  */
+#line 946 "conffile.y"
           {
 	  	struct _rcptr *walk;
 		char *err;
@@ -2970,11 +2954,11 @@ yyreduce:
 			}
 		}
 	  }
-#line 2974 "conffile.tab.c"
+#line 2958 "conffile.tab.c"
     break;
 
-  case 113: /* listener: crTYPE crLINEMODE transport_mode receptors  */
-#line 988 "conffile.y"
+  case 112: /* listener: crTYPE crLINEMODE transport_mode receptors  */
+#line 978 "conffile.y"
                 {
 			if (((yyval.listener) = ra_malloc(palloc, sizeof(struct _lsnr))) == NULL) {
 				logerr("malloc failed\n");
@@ -2996,31 +2980,31 @@ yyreduce:
 				}
 			}
 		}
-#line 3000 "conffile.tab.c"
+#line 2984 "conffile.tab.c"
     break;
 
-  case 114: /* transport_ssl_or_mtls: crSSL  */
-#line 1011 "conffile.y"
+  case 113: /* transport_ssl_or_mtls: crSSL  */
+#line 1001 "conffile.y"
                                { (yyval.transport_ssl_or_mtls) = W_SSL;          }
-#line 3006 "conffile.tab.c"
+#line 2990 "conffile.tab.c"
     break;
 
-  case 115: /* transport_ssl_or_mtls: crMTLS  */
-#line 1012 "conffile.y"
+  case 114: /* transport_ssl_or_mtls: crMTLS  */
+#line 1002 "conffile.y"
                                                    { (yyval.transport_ssl_or_mtls) = W_SSL | W_MTLS; }
-#line 3012 "conffile.tab.c"
+#line 2996 "conffile.tab.c"
     break;
 
-  case 116: /* transport_opt_ssl: %empty  */
-#line 1015 "conffile.y"
+  case 115: /* transport_opt_ssl: %empty  */
+#line 1005 "conffile.y"
                                  {
 				 	(yyval.transport_opt_ssl) = NULL;
 				 }
-#line 3020 "conffile.tab.c"
+#line 3004 "conffile.tab.c"
     break;
 
-  case 117: /* transport_opt_ssl: transport_ssl_or_mtls crSTRING transport_opt_ssl_protos transport_opt_ssl_ciphers transport_opt_ssl_ciphersuites  */
-#line 1022 "conffile.y"
+  case 116: /* transport_opt_ssl: transport_ssl_or_mtls crSTRING transport_opt_ssl_protos transport_opt_ssl_ciphers transport_opt_ssl_ciphersuites  */
+#line 1012 "conffile.y"
                                  {
 #ifdef HAVE_SSL
 					if (((yyval.transport_opt_ssl) = ra_malloc(palloc,
@@ -3041,27 +3025,27 @@ yyreduce:
 					YYERROR;
 #endif
 				 }
-#line 3045 "conffile.tab.c"
+#line 3029 "conffile.tab.c"
     break;
 
-  case 118: /* transport_opt_ssl_protos: %empty  */
-#line 1044 "conffile.y"
+  case 117: /* transport_opt_ssl_protos: %empty  */
+#line 1034 "conffile.y"
                                                 {
 							(yyval.transport_opt_ssl_protos) = NULL;
 						}
-#line 3053 "conffile.tab.c"
+#line 3037 "conffile.tab.c"
     break;
 
-  case 119: /* transport_opt_ssl_protos: transport_ssl_proto transport_opt_ssl_protos  */
-#line 1048 "conffile.y"
+  case 118: /* transport_opt_ssl_protos: transport_ssl_proto transport_opt_ssl_protos  */
+#line 1038 "conffile.y"
                                                 {
 							(yyvsp[-1].transport_ssl_proto)->next = (yyvsp[0].transport_opt_ssl_protos); (yyval.transport_opt_ssl_protos) = (yyvsp[-1].transport_ssl_proto);
 						}
-#line 3061 "conffile.tab.c"
+#line 3045 "conffile.tab.c"
     break;
 
-  case 120: /* transport_ssl_proto: transport_ssl_prototype transport_ssl_protover  */
-#line 1053 "conffile.y"
+  case 119: /* transport_ssl_proto: transport_ssl_prototype transport_ssl_protover  */
+#line 1043 "conffile.y"
                                    {
 						if (((yyval.transport_ssl_proto) = ra_malloc(palloc,
 								sizeof(struct _rcptr_sslprotos))) == NULL)
@@ -3073,77 +3057,77 @@ yyreduce:
 						(yyval.transport_ssl_proto)->prver = (yyvsp[0].transport_ssl_protover);
 						(yyval.transport_ssl_proto)->next = NULL;
 				   }
-#line 3077 "conffile.tab.c"
+#line 3061 "conffile.tab.c"
     break;
 
-  case 121: /* transport_ssl_prototype: crPROTOMIN  */
-#line 1065 "conffile.y"
+  case 120: /* transport_ssl_prototype: crPROTOMIN  */
+#line 1055 "conffile.y"
                                      { (yyval.transport_ssl_prototype) = _rp_PROTOMIN; }
-#line 3083 "conffile.tab.c"
+#line 3067 "conffile.tab.c"
     break;
 
-  case 122: /* transport_ssl_prototype: crPROTOMAX  */
-#line 1066 "conffile.y"
+  case 121: /* transport_ssl_prototype: crPROTOMAX  */
+#line 1056 "conffile.y"
                                                          { (yyval.transport_ssl_prototype) = _rp_PROTOMAX; }
-#line 3089 "conffile.tab.c"
+#line 3073 "conffile.tab.c"
     break;
 
-  case 123: /* transport_ssl_protover: crSSL3  */
-#line 1068 "conffile.y"
+  case 122: /* transport_ssl_protover: crSSL3  */
+#line 1058 "conffile.y"
                                   { (yyval.transport_ssl_protover) = _rp_SSL3;   }
-#line 3095 "conffile.tab.c"
+#line 3079 "conffile.tab.c"
     break;
 
-  case 124: /* transport_ssl_protover: crTLS1_0  */
-#line 1069 "conffile.y"
+  case 123: /* transport_ssl_protover: crTLS1_0  */
+#line 1059 "conffile.y"
                                                       { (yyval.transport_ssl_protover) = _rp_TLS1_0; }
-#line 3101 "conffile.tab.c"
+#line 3085 "conffile.tab.c"
     break;
 
-  case 125: /* transport_ssl_protover: crTLS1_1  */
-#line 1070 "conffile.y"
+  case 124: /* transport_ssl_protover: crTLS1_1  */
+#line 1060 "conffile.y"
                                                       { (yyval.transport_ssl_protover) = _rp_TLS1_1; }
-#line 3107 "conffile.tab.c"
+#line 3091 "conffile.tab.c"
     break;
 
-  case 126: /* transport_ssl_protover: crTLS1_2  */
-#line 1071 "conffile.y"
+  case 125: /* transport_ssl_protover: crTLS1_2  */
+#line 1061 "conffile.y"
                                                       { (yyval.transport_ssl_protover) = _rp_TLS1_2; }
-#line 3113 "conffile.tab.c"
+#line 3097 "conffile.tab.c"
     break;
 
-  case 127: /* transport_ssl_protover: crTLS1_3  */
-#line 1072 "conffile.y"
+  case 126: /* transport_ssl_protover: crTLS1_3  */
+#line 1062 "conffile.y"
                                                       { (yyval.transport_ssl_protover) = _rp_TLS1_3; }
-#line 3119 "conffile.tab.c"
+#line 3103 "conffile.tab.c"
     break;
 
-  case 128: /* transport_opt_ssl_ciphers: %empty  */
-#line 1075 "conffile.y"
+  case 127: /* transport_opt_ssl_ciphers: %empty  */
+#line 1065 "conffile.y"
                                                  { (yyval.transport_opt_ssl_ciphers) = NULL; }
-#line 3125 "conffile.tab.c"
+#line 3109 "conffile.tab.c"
     break;
 
-  case 129: /* transport_opt_ssl_ciphers: crCIPHERS crSTRING  */
-#line 1077 "conffile.y"
+  case 128: /* transport_opt_ssl_ciphers: crCIPHERS crSTRING  */
+#line 1067 "conffile.y"
                                                  { (yyval.transport_opt_ssl_ciphers) = ra_strdup(ralloc, (yyvsp[0].crSTRING)); }
-#line 3131 "conffile.tab.c"
+#line 3115 "conffile.tab.c"
     break;
 
-  case 130: /* transport_opt_ssl_ciphersuites: %empty  */
-#line 1080 "conffile.y"
+  case 129: /* transport_opt_ssl_ciphersuites: %empty  */
+#line 1070 "conffile.y"
                                                           { (yyval.transport_opt_ssl_ciphersuites) = NULL; }
-#line 3137 "conffile.tab.c"
+#line 3121 "conffile.tab.c"
     break;
 
-  case 131: /* transport_opt_ssl_ciphersuites: crCIPHERSUITES crSTRING  */
-#line 1082 "conffile.y"
+  case 130: /* transport_opt_ssl_ciphersuites: crCIPHERSUITES crSTRING  */
+#line 1072 "conffile.y"
                                                           { (yyval.transport_opt_ssl_ciphersuites) = ra_strdup(ralloc, (yyvsp[0].crSTRING)); }
-#line 3143 "conffile.tab.c"
+#line 3127 "conffile.tab.c"
     break;
 
-  case 132: /* transport_mode_trans: crTRANSPORT crPLAIN  */
-#line 1086 "conffile.y"
+  case 131: /* transport_mode_trans: crTRANSPORT crPLAIN  */
+#line 1076 "conffile.y"
                                         {
 						if (((yyval.transport_mode_trans) = ra_malloc(palloc,
 								sizeof(struct _rcptr_trsp))) == NULL)
@@ -3153,11 +3137,11 @@ yyreduce:
 						}
 						(yyval.transport_mode_trans)->mode = W_PLAIN;
 					}
-#line 3157 "conffile.tab.c"
+#line 3141 "conffile.tab.c"
     break;
 
-  case 133: /* transport_mode_trans: crTRANSPORT crGZIP  */
-#line 1096 "conffile.y"
+  case 132: /* transport_mode_trans: crTRANSPORT crGZIP  */
+#line 1086 "conffile.y"
                                         {
 #ifdef HAVE_GZIP
 						if (((yyval.transport_mode_trans) = ra_malloc(palloc,
@@ -3174,11 +3158,11 @@ yyreduce:
 						YYERROR;
 #endif
 					}
-#line 3178 "conffile.tab.c"
+#line 3162 "conffile.tab.c"
     break;
 
-  case 134: /* transport_mode_trans: crTRANSPORT crLZ4  */
-#line 1113 "conffile.y"
+  case 133: /* transport_mode_trans: crTRANSPORT crLZ4  */
+#line 1103 "conffile.y"
                                         {
 #ifdef HAVE_LZ4
 						if (((yyval.transport_mode_trans) = ra_malloc(palloc,
@@ -3195,32 +3179,11 @@ yyreduce:
 						YYERROR;
 #endif
 					}
-#line 3199 "conffile.tab.c"
+#line 3183 "conffile.tab.c"
     break;
 
-  case 135: /* transport_mode_trans: crTRANSPORT crSNAPPY  */
-#line 1130 "conffile.y"
-                                        {
-#ifdef HAVE_SNAPPY
-						if (((yyval.transport_mode_trans) = ra_malloc(palloc,
-								sizeof(struct _rcptr_trsp))) == NULL)
-						{
-							logerr("malloc failed\n");
-							YYABORT;
-						}
-						(yyval.transport_mode_trans)->mode = W_SNAPPY;
-#else
-						router_yyerror(&yylloc, yyscanner, rtr,
-							ralloc, palloc,
-							"feature snappy not compiled in");
-						YYERROR;
-#endif
-					}
-#line 3220 "conffile.tab.c"
-    break;
-
-  case 136: /* transport_mode: %empty  */
-#line 1149 "conffile.y"
+  case 134: /* transport_mode: %empty  */
+#line 1122 "conffile.y"
                           { 
 				if (((yyval.transport_mode) = ra_malloc(palloc,
 						sizeof(struct _rcptr_trsp))) == NULL)
@@ -3230,11 +3193,11 @@ yyreduce:
 				}
 				(yyval.transport_mode)->mode = W_PLAIN;
 			  }
-#line 3234 "conffile.tab.c"
+#line 3197 "conffile.tab.c"
     break;
 
-  case 137: /* transport_mode: transport_mode_trans transport_opt_ssl  */
-#line 1159 "conffile.y"
+  case 135: /* transport_mode: transport_mode_trans transport_opt_ssl  */
+#line 1132 "conffile.y"
                           {
 			  	if ((yyvsp[0].transport_opt_ssl) == NULL) {
 					(yyval.transport_mode) = (yyvsp[-1].transport_mode_trans);
@@ -3243,29 +3206,29 @@ yyreduce:
 					(yyval.transport_mode)->mode |= (yyvsp[-1].transport_mode_trans)->mode;
 				}
 			  }
-#line 3247 "conffile.tab.c"
+#line 3210 "conffile.tab.c"
     break;
 
-  case 138: /* receptors: receptor opt_receptor  */
-#line 1169 "conffile.y"
+  case 136: /* receptors: receptor opt_receptor  */
+#line 1142 "conffile.y"
                                        { (yyvsp[-1].receptor)->next = (yyvsp[0].opt_receptor); (yyval.receptors) = (yyvsp[-1].receptor); }
-#line 3253 "conffile.tab.c"
+#line 3216 "conffile.tab.c"
     break;
 
-  case 139: /* opt_receptor: %empty  */
-#line 1172 "conffile.y"
+  case 137: /* opt_receptor: %empty  */
+#line 1145 "conffile.y"
                         { (yyval.opt_receptor) = NULL; }
-#line 3259 "conffile.tab.c"
+#line 3222 "conffile.tab.c"
     break;
 
-  case 140: /* opt_receptor: receptors  */
-#line 1173 "conffile.y"
+  case 138: /* opt_receptor: receptors  */
+#line 1146 "conffile.y"
                                     { (yyval.opt_receptor) = (yyvsp[0].receptors);   }
-#line 3265 "conffile.tab.c"
+#line 3228 "conffile.tab.c"
     break;
 
-  case 141: /* receptor: crSTRING crPROTO rcptr_proto  */
-#line 1177 "conffile.y"
+  case 139: /* receptor: crSTRING crPROTO rcptr_proto  */
+#line 1150 "conffile.y"
                 {
 			char *err;
 			void *hint = NULL;
@@ -3302,11 +3265,11 @@ yyreduce:
 			free(hint);
 			(yyval.receptor)->next = NULL;
 		}
-#line 3306 "conffile.tab.c"
+#line 3269 "conffile.tab.c"
     break;
 
-  case 142: /* receptor: crSTRING crPROTO crUNIX  */
-#line 1214 "conffile.y"
+  case 140: /* receptor: crSTRING crPROTO crUNIX  */
+#line 1187 "conffile.y"
                 {
 			char *err;
 
@@ -3326,32 +3289,32 @@ yyreduce:
 			}
 			(yyval.receptor)->next = NULL;
 		}
-#line 3330 "conffile.tab.c"
+#line 3293 "conffile.tab.c"
     break;
 
-  case 143: /* rcptr_proto: crTCP  */
-#line 1235 "conffile.y"
+  case 141: /* rcptr_proto: crTCP  */
+#line 1208 "conffile.y"
                    { (yyval.rcptr_proto) = CON_TCP; }
-#line 3336 "conffile.tab.c"
+#line 3299 "conffile.tab.c"
     break;
 
-  case 144: /* rcptr_proto: crUDP  */
-#line 1236 "conffile.y"
+  case 142: /* rcptr_proto: crUDP  */
+#line 1209 "conffile.y"
                            { (yyval.rcptr_proto) = CON_UDP; }
-#line 3342 "conffile.tab.c"
+#line 3305 "conffile.tab.c"
     break;
 
-  case 145: /* include: crINCLUDE crSTRING  */
-#line 1242 "conffile.y"
+  case 143: /* include: crINCLUDE crSTRING  */
+#line 1215 "conffile.y"
            {
 	   	if (router_readconfig(rtr, (yyvsp[0].crSTRING), 0, 0, 0, 0, 0, 0, 0) == NULL)
 			YYERROR;
 	   }
-#line 3351 "conffile.tab.c"
+#line 3314 "conffile.tab.c"
     break;
 
 
-#line 3355 "conffile.tab.c"
+#line 3318 "conffile.tab.c"
 
       default: break;
     }
