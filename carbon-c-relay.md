@@ -221,7 +221,7 @@ cluster <name>
       <carbon_ch | fnv1a_ch | jump_fnv1a_ch> [replication <count>] [dynamic] >
         <host[:port][=instance] [proto <udp | tcp>]
                                 [type linemode]
-                                [transport <plain | gzip | lz4 | snappy>
+                                [transport <plain | gzip | lz4>
                                            [ssl | mtls <pemcert> <pemkey>]]> ...
     ;
 
@@ -266,7 +266,7 @@ statistics
     ;
 
 listen
-    type linemode [transport <plain | gzip | lz4 | snappy>
+    type linemode [transport <plain | gzip | lz4>
                       [<ssl | mtls> <pemcert>
                           [protomin <tlsproto>] [protomax <tlsproto>]
                           [ciphers <ssl-ciphers>] [ciphersuites <tls-suite>]

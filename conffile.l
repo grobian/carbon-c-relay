@@ -87,7 +87,6 @@ cluster				{
 <idcl>plain				return crPLAIN;
 <idcl>gzip				return crGZIP;
 <idcl>lz4				return crLZ4;
-<idcl>snappy			return crSNAPPY;
 <idcl>ssl				return crSSL;
 <idcl>mtls				return crMTLS;
 <idcl>=					return '=';
@@ -243,10 +242,6 @@ listen				{
 <idli>lz4			{
 						BEGIN(idli);
 						return crLZ4;
-					}
-<idli>snappy		{
-						BEGIN(idli);
-						return crSNAPPY;
 					}
 <idli>ssl			{
 						identstate = idli;

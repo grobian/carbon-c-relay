@@ -1,5 +1,5 @@
 /*
- * Copyright 2013-2024 Fabian Groffen
+ * Copyright 2013-2026 Fabian Groffen
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -355,7 +355,7 @@ static void
 do_version(void)
 {
 	printf("carbon-c-relay v" VERSION " (" GIT_VERSION ")\n");
-#if defined(HAVE_GZIP) || defined(HAVE_LZ4) || defined(HAVE_SNAPPY) || defined(HAVE_SSL)
+#if defined(HAVE_GZIP) || defined(HAVE_LZ4) || defined(HAVE_SSL)
 	printf("enabled support for:");
 #endif
 #ifdef HAVE_GZIP
@@ -363,9 +363,6 @@ do_version(void)
 #endif
 #ifdef HAVE_LZ4
 	printf(" lz4");
-#endif
-#ifdef HAVE_SNAPPY
-	printf(" snappy");
 #endif
 #ifdef HAVE_SSL
 	printf(" ssl");

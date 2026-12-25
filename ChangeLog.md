@@ -2,6 +2,9 @@
 
 ### New Features
 
+* Snappy compression support was removed.  It previously wasn't tested
+  and didn't work properly, if at all.
+
 ### Bugfixes
 
 

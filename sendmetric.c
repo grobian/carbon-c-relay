@@ -1,5 +1,5 @@
 /*
- * Copyright 2013-2025 Fabian Groffen
+ * Copyright 2013-2026 Fabian Groffen
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -39,10 +39,6 @@
 #ifdef HAVE_LZ4
 #include <lz4.h>
 #include <lz4frame.h>
-#endif
-
-#ifdef HAVE_SNAPPY
-#include <snappy-c.h>
 #endif
 
 #ifdef HAVE_SSL
@@ -106,14 +102,6 @@ typedef struct _z_strm {
 			size_t cbuflen;
 			size_t error;
 		} lz;
-#endif
-#ifdef HAVE_SNAPPY
-/* #if defined(HAVE_GZIP) || defined(HAVE_LZ4) || defined(HAVE_SNAPPY) */
-		struct {
-			void *cbuf;
-			size_t cbuflen;
-			int error;
-		} sn;
 #endif
 	} hdl;
 	char *obuf;
@@ -547,130 +535,6 @@ z_strm *lznew(size_t bufsize) {
 }
 #endif
 
-#ifdef HAVE_SNAPPY
-/* snappy wrapped socket */
-static inline int snappyflush(z_strm *strm);
-
-static inline ssize_t
-snappywrite(z_strm *strm, const void *buf, size_t sze)
-{
-	/* ensure we have space available */
-	if (strm->obuflen > 0 && strm->obuflen + sze > strm->obuflen)
-		if (snappyflush(strm) != 0)
-			return -1;
-
-	/* append metric to buf */
-	memcpy(strm->obuf + strm->obuflen, buf, sze);
-	strm->obuflen += sze;
-
-	return sze;
-}
-
-static inline int
-snappyflush(z_strm *strm)
-{
-	char *cbufp = strm->hdl.sn.cbuf;
-	size_t cbuflen = strm->hdl.sn.cbuflen;
-	ssize_t oret;
-	int ret;
-
-	ret = snappy_compress(strm->obuf, strm->obuflen, cbufp, &cbuflen);
-	/* reset the write position, from this point it will always need to
-	 * restart */
-
-	if (ret != SNAPPY_OK) {
-		strm->hdl.sn.error = ret;
-		return -1;  /* we must reset/free snappy */
-	}
-
-	while (cbuflen > 0) {
-		oret = strm->nextstrm->strmwrite(strm->nextstrm, cbufp, cbuflen);
-		if (oret < 0)
-			return -1;  /* failure is failure */
-		/* update counters to possibly retry the remaining bit */
-		cbufp += oret;
-		cbuflen -= oret;
-	}
-	if (debug)
-		fprintf(stderr, "lzflush: %lu bytes\n", strm->obuflen);
-	strm->obuflen = 0;
-
-	if (strm->mode == F_NOAUTO) {
-		return 0;
-	}
-
-	if (strm->nextstrm->strmflush(strm->nextstrm) == 0) {
-		return 0;
-	} else
-		return -1;
-}
-
-static inline int
-snappyclose(z_strm *strm)
-{
-	free(strm->obuf);
-	return strm->nextstrm->strmclose(strm->nextstrm);
-}
-
-static const char *SNAPPY_UNKNOWN_ERR_STR = "snappy unknown error";
-static const char *SNAPPY_INVALID_INPUT_STR = "snappy invalid input";
-static const char *SNAPPY_BUFFER_TOO_SMALL_STR = "snappy buffer to small";
-
-static inline const char *
-snappyerror(z_strm *strm, int rval)
-{
-	if (strm->hdl.sn.error == SNAPPY_OK) {
-		return strm->nextstrm->strmerror(strm->nextstrm, rval);
-	} else {
-		switch (strm->hdl.sn.error) {
-			case SNAPPY_INVALID_INPUT:
-				return SNAPPY_INVALID_INPUT_STR;
-				break;
-			case SNAPPY_BUFFER_TOO_SMALL:
-				return SNAPPY_BUFFER_TOO_SMALL_STR;
-				break;
-			default:
-				return SNAPPY_UNKNOWN_ERR_STR;
-		}
-	}
-}
-
-z_strm *snappynew(size_t bufsize) {
-	z_strm *strm = malloc(sizeof(z_strm));
-	if (strm == NULL) {
-		return NULL;
-	}
-	strm->obuf = malloc(bufsize);
-	if (strm->obuf == NULL) {
-		free(strm);
-		return NULL;
-	}
-
-	/* get the maximum size that should ever be required and allocate for it */
-	strm->hdl.sn.cbuflen = snappy_max_compressed_length(bufsize);
-	if ((strm->hdl.sn.cbuf = malloc(strm->hdl.sn.cbuflen)) == NULL) {
-		free(strm->obuf);
-		free(strm);
-		return NULL;
-	}
-#ifdef HAVE_SSL
-	strm->ctx = NULL;
-#endif
-
-	strm->obuflen = 0;
-	strm->obufsize = bufsize;
-
-	strm->hdl.sn.error = SNAPPY_OK;
-
-	strm->strmwrite = snappywrite;
-	strm->strmflush = snappyflush;
-	strm->strmclose = snappyclose;
-	strm->strmerror = snappyerror;
-
-	return strm;
-}
-#endif
-
 #ifdef HAVE_SSL
 /* (Open|Libre)SSL wrapped socket */
 static inline int
@@ -895,7 +759,7 @@ int sslsetup(z_strm *strm, size_t bufsize, int sock, const char *hostname)
 
 #define S_NONE  0
 
-#define S_LOCAL 1
+#define S_LOCAL (1 << 0)
 #define S_TCP   (1 << 1)
 #define S_UDP   (1 << 2)
 
@@ -905,7 +769,6 @@ int sslsetup(z_strm *strm, size_t bufsize, int sock, const char *hostname)
 #define C_NONE   0
 #define C_GZIP   1
 #define C_LZ4	 2
-#define C_SNAPPY 3
 
 #define F_NONE   0
 #define F_IMMEDIATE 1
@@ -928,18 +791,15 @@ void do_usage(char *name, int exitcode)
 
 #if defined(HAVE_GZIP) || defined(HAVE_LZ4)
 	    printf("  -p        Partial write from output buffers with delay (for fragmentation check)\n");
-	    printf("  -n        No auto flush transport stream (sicket or SSL) when flush compressed stream\n");
+	    printf("  -n        No auto flush transport stream (socket or SSL) when flush compressed stream\n");
 	    printf("  -f        Flush after avery write\n");
 	    printf("  -d        Debug\n");
         printf("  -c alg    Compress output with other algorithms:\n");
 #ifdef HAVE_GZIP
-        printf(" gzip\n");
+        printf("               gzip\n");
 #endif
 #ifdef HAVE_LZ4
-        printf(" lz4\n");
-#endif
-#ifdef HAVE_SNAPPY
-        printf(" snappy\n");
+        printf("               lz4\n");
 #endif
         printf("\n");
 #endif
@@ -999,11 +859,6 @@ void get_options(int argc, char *argv[], struct conf *c) {
 #ifdef HAVE_LZ4
 				if (strcmp(optarg, "lz4") == 0)
 					c->compress = C_LZ4;
-				else
-#endif
-#ifdef HAVE_SNAPPY
-				if (strcmp(optarg, "snappy") == 0)
-					c->compress = C_SNAPPY;
 				else
 #endif
 					do_usage(argv[0], 1);
@@ -1139,7 +994,8 @@ int main(int argc, char *argv[]) {
 			fprintf(stderr, "resolve address failed. %s\n", strerror(errno));
 			GO_EXIT(-1);
 		}
-		if ((fd = socket(address->ai_family, address->ai_socktype, address->ai_protocol)) == -1) {
+		if ((fd = socket(address->ai_family, address->ai_socktype,
+						 address->ai_protocol)) == -1) {
 			fprintf(stderr, "connect failed. %s\n", strerror(errno));
 		}
 		/* use first address only */
@@ -1207,18 +1063,6 @@ int main(int argc, char *argv[]) {
 		if (zstrm == NULL) {
 			close(fd);
 			fprintf(stderr, "lz4 stream alloc error. %s\n", strerror(errno));
-			GO_EXIT(-1);
-		}
-		zstrm->nextstrm = strm;
-		strm = zstrm;
-	}
-#endif
-#ifdef HAVE_SNAPPY
-	if (c.compress == C_SNAPPY) {
-		z_strm *zstrm = snappynew(c.bsize);
-		if (zstrm == NULL) {
-			close(fd);
-			fprintf(stderr, "snappy stream alloc error. %s\n", strerror(errno));
 			GO_EXIT(-1);
 		}
 		zstrm->nextstrm = strm;

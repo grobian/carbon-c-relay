@@ -1,5 +1,5 @@
 /*
- * Copyright 2013-2022 Fabian Groffen
+ * Copyright 2013-2026 Fabian Groffen
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -46,9 +46,6 @@
 #include <lz4.h>
 #include <lz4frame.h>
 #endif
-#ifdef HAVE_SNAPPY
-#include <snappy-c.h>
-#endif
 #ifdef HAVE_SSL
 #include <openssl/ssl.h>
 #include <openssl/err.h>
@@ -64,7 +61,7 @@ typedef struct _z_strm {
 	int (*strmclose)(struct _z_strm *);
 	const char *(*strmerror)(struct _z_strm *, int);     /* get last err str */
 	struct _z_strm *nextstrm;                            /* set when chained */
-#if defined(HAVE_LZ4) || defined(HAVE_SNAPPY) || defined(HAVE_GZIP)
+#if defined(HAVE_LZ4) || defined(HAVE_GZIP)
 	char obuf[METRIC_BUFSIZ];
 	int obuflen;
 #endif
@@ -336,68 +333,6 @@ lzclose(z_strm *strm)
 
 static inline const char *
 lzerror(z_strm *strm, int rval)
-{
-	return strm->nextstrm->strmerror(strm->nextstrm, rval);
-}
-#endif
-
-#ifdef HAVE_SNAPPY
-/* snappy wrapped socket */
-static inline int snappyflush(z_strm *strm);
-
-static inline ssize_t
-snappywrite(z_strm *strm, const void *buf, size_t sze)
-{
-	/* ensure we have space available */
-	if (strm->obuflen + sze > METRIC_BUFSIZ)
-		if (snappyflush(strm) != 0)
-			return -1;
-
-	/* append metric to buf */
-	memcpy(strm->obuf + strm->obuflen, buf, sze);
-	strm->obuflen += sze;
-
-	return sze;
-}
-
-static inline int
-snappyflush(z_strm *strm)
-{
-	int cret;
-	char cbuf[METRIC_BUFSIZ];
-	size_t cbuflen = sizeof(cbuf);
-	char *cbufp = cbuf;
-	int oret;
-
-	cret = snappy_compress(strm->obuf, strm->obuflen, cbuf, &cbuflen);
-	/* reset the write position, from this point it will always need to
-	 * restart */
-	strm->obuflen = 0;
-
-	if (cret != SNAPPY_OK)
-		return -1;  /* we must reset/free snappy */
-	while (cbuflen > 0) {
-		oret = strm->nextstrm->strmwrite(strm->nextstrm, cbufp, cbuflen);
-		if (oret < 0)
-			return -1;  /* failure is failure */
-		strm->nextstrm->strmflush(strm->nextstrm);
-		/* update counters to possibly retry the remaining bit */
-		cbufp += oret;
-		cbuflen -= oret;
-	}
-
-	return 0;
-}
-
-static inline int
-snappyclose(z_strm *strm)
-{
-	int ret = strm->nextstrm->strmclose(strm->nextstrm);
-	return ret;
-}
-
-static inline const char *
-snappyerror(z_strm *strm, int rval)
 {
 	return strm->nextstrm->strmerror(strm->nextstrm, rval);
 }
@@ -908,11 +843,6 @@ server_queuereader(void *d)
 				}
 			}
 #endif
-#ifdef HAVE_SNAPPY
-			if ((self->transport & 0xFFFF) == W_SNAPPY) {
-				self->strm->obuflen = 0;
-			}
-#endif
 
 #ifdef HAVE_SSL
 			if (self->transport & W_SSL) {
@@ -1237,28 +1167,6 @@ server_new(
 		lzstrm->strmerror = &lzerror;
 		lzstrm->nextstrm = ret->strm;
 		ret->strm = lzstrm;
-	}
-#endif
-#ifdef HAVE_SNAPPY
-	else if ((transport & 0xFFFF) == W_SNAPPY) {
-		z_strm *snpstrm = malloc(sizeof(z_strm));
-		if (snpstrm == NULL) {
-			if (ret->mtlspemcert != NULL)
-				free(ret->mtlspemcert);
-			if (ret->mtlspemkey != NULL)
-				free(ret->mtlspemkey);
-			free((char *)ret->ip);
-			free(ret->batch);
-			free(ret->strm);
-			free(ret);
-			return NULL;
-		}
-		snpstrm->strmwrite = &snappywrite;
-		snpstrm->strmflush = &snappyflush;
-		snpstrm->strmclose = &snappyclose;
-		snpstrm->strmerror = &snappyerror;
-		snpstrm->nextstrm = ret->strm;
-		ret->strm = snpstrm;
 	}
 #endif
 

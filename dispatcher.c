@@ -1,5 +1,5 @@
 /*
- * Copyright 2013-2024 Fabian Groffen
+ * Copyright 2013-2026 Fabian Groffen
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -44,9 +44,6 @@
 #ifdef HAVE_LZ4
 #include <lz4.h>
 #include <lz4frame.h>
-#endif
-#ifdef HAVE_SNAPPY
-#include <snappy-c.h>
 #endif
 #ifdef HAVE_SSL
 #include <openssl/ssl.h>
@@ -97,7 +94,7 @@ typedef struct _z_strm {
 			size_t srcaddrlen;
 		} udp;
 	} hdl;
-#if defined(HAVE_GZIP) || defined(HAVE_LZ4) || defined(HAVE_SNAPPY)
+#if defined(HAVE_GZIP) || defined(HAVE_LZ4)
 	char *ibuf;
 	size_t ipos;
 	size_t isize;
@@ -437,65 +434,6 @@ lzclose(z_strm *strm)
 }
 #endif
 
-#ifdef HAVE_SNAPPY
-/* snappy wrapped socket */
-static inline ssize_t
-snappyreadbuf(z_strm *strm, void *buf, size_t sze, int rval, int err);
-
-static inline ssize_t
-snappyreadbuf(z_strm *strm, void *buf, size_t sze, int rval, int err);
-
-static inline ssize_t
-snappyread(z_strm *strm, void *buf, size_t sze)
-{
-	char *ibuf = strm->ibuf;
-	int ret;
-	size_t buflen = sze;
-
-	/* read any available data, if it fits */
-	ret = strm->nextstrm->strmread(strm->nextstrm,
-			ibuf + strm->ipos,
-			strm->isize - strm->ipos);
-	if (ret > 0) {
-		strm->ipos += ret;
-	} else if (ret < 0) {
-		return -1;
-	} else {
-		/* ret == 0, a.k.a. EOF */
-		return 0;
-	}
-
-	ret = snappy_uncompress(ibuf, strm->ipos, buf, &buflen);
-
-	/* if we decompressed something, update our ibuf */
-	if (ret == SNAPPY_OK) {
-		strm->ipos = strm->ipos - buflen;
-		memmove(ibuf, ibuf + buflen, strm->ipos);
-	} else if (ret == SNAPPY_BUFFER_TOO_SMALL) {
-		logerr("discarding snappy buffer: "
-				"the uncompressed block is too large\n");
-		strm->ipos = 0;
-	}
-
-	return (ssize_t)(ret == SNAPPY_OK ? buflen : -1);
-}
-
-static inline ssize_t
-snappyreadbuf(z_strm *strm, void *buf, size_t sze, int rval, int err)
-{
-	return 0;
-}
-
-static inline int
-snappyclose(z_strm *strm)
-{
-	int ret = strm->nextstrm->strmclose(strm->nextstrm);
-	free(strm->ibuf);
-	free(strm);
-	return ret;
-}
-#endif
-
 #ifdef HAVE_SSL
 /* (Open|Libre)SSL wrapped socket */
 static inline ssize_t
@@ -666,7 +604,7 @@ dispatch_addconnection(int sock, listener *lsnr)
 	size_t c;
 	struct sockaddr_in6 saddr;
 	socklen_t saddr_len = sizeof(saddr);
-#if defined(HAVE_GZIP) || defined(HAVE_LZ4) || defined(HAVE_SNAPPY)
+#if defined(HAVE_GZIP) || defined(HAVE_LZ4)
 	int compress_type;
 	char *ibuf;
 #endif
@@ -806,7 +744,7 @@ dispatch_addconnection(int sock, listener *lsnr)
 #endif
 	}
 
-#if defined(HAVE_GZIP) || defined(HAVE_LZ4) || defined(HAVE_SNAPPY)
+#if defined(HAVE_GZIP) || defined(HAVE_LZ4)
 	if (lsnr == NULL)
 		compress_type = 0;
 	else
@@ -819,9 +757,6 @@ dispatch_addconnection(int sock, listener *lsnr)
 #endif
 #if HAVE_LZ4
 		compress_type == W_LZ4 ||
-#endif
-#ifdef HAVE_SNAPPY
-		compress_type == W_SNAPPY ||
 #endif
 		0)
 	{
@@ -913,32 +848,6 @@ dispatch_addconnection(int sock, listener *lsnr)
 		lzstrm->strmread = &lzread;
 		lzstrm->strmreadbuf = &lzreadbuf;
 		lzstrm->strmclose = &lzclose;
-		lzstrm->nextstrm = connections[c].strm;
-		connections[c].strm = lzstrm;
-	}
-#endif
-#ifdef HAVE_SNAPPY
-	else if (compress_type == W_SNAPPY) {
-		z_strm *lzstrm = malloc(sizeof(z_strm));
-		if (lzstrm == NULL) {
-			logerr("cannot add new connection: "
-					"out of memory allocating snappy stream\n");
-			__sync_bool_compare_and_swap(&(connections[c].takenby),
-					C_SETUP, C_FREE);
-			free(ibuf);
-			free(connections[c].strm);
-			__sync_bool_compare_and_swap(&(connections[c].takenby),
-					C_SETUP, C_FREE);
-			return -1;
-		}
-
-		lzstrm->ibuf = ibuf;
-		lzstrm->isize = METRIC_BUFSIZ;
-		lzstrm->ipos = 0;
-
-		lzstrm->strmread = &snappyread;
-		lzstrm->strmreadbuf = &snappyreadbuf;
-		lzstrm->strmclose = &snappyclose;
 		lzstrm->nextstrm = connections[c].strm;
 		connections[c].strm = lzstrm;
 	}

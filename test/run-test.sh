@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # vim: ts=2 sw=2 expandtab:
 
-# Copyright 2013-2024 Fabian Groffen
+# Copyright 2013-2026 Fabian Groffen
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -148,8 +148,6 @@ run_servertest() {
     SMARG="-c gzip"
   elif [ "${transport}" == "lz4" ]; then
     SMARG="-c lz4"
-  elif [ "${transport}" == "snappy" ]; then
-    SMARG="-c snappy"
   elif [ "${transport}" == "ssl" ]; then
     SMARG="-s"
   elif [ "${transport}" == "" ]; then
@@ -246,12 +244,6 @@ run_servertest() {
   fi
   if [ "${HAVE_LZ4}" == "0" ]; then
     if grep -E '^listen type linemode transport lz4 ' ${confarg} >/dev/null; then
-      echo "SKIP"
-      return 0
-    fi
-  fi
-  if [ "${HAVE_SNAPPY}" == "0" ]; then
-    if grep -E '^listen type linemode transport snappy ' ${confarg} >/dev/null; then
       echo "SKIP"
       return 0
     fi
@@ -366,7 +358,6 @@ dual_large_compress_generate
 
 ${EXEC} -v | grep -w gzip >/dev/null && HAVE_GZIP=1 || HAVE_GZIP=0
 ${EXEC} -v | grep -w lz4 >/dev/null && HAVE_LZ4=1 || HAVE_LZ4=0
-${EXEC} -v | grep -w snappy >/dev/null && HAVE_SNAPPY=1 || HAVE_SNAPPY=0
 ${EXEC} -v | grep -w ssl >/dev/null && HAVE_SSL=1 || HAVE_SSL=0
 
 test x$HAVE_SSL = x1 && sh ./create-self-cert.sh
@@ -408,13 +399,6 @@ for t in $* ; do
       run_servertest "${t}.lz4.stst" "${t}.payload" "lz4" || {
         : $((tstfail++))
         tstfailed="${tstfailed} ${t}.lz4.stst"
-      }
-    fi
-    if [ -e ${t}.snappy.stst -a "${HAVE_LZ4}" == "1" ]; then
-      : $((tstcnt++))
-      run_servertest "${t}.snappy.stst" "${t}.payload" "snappy" || {
-        : $((tstfail++))
-        tstfailed="${tstfailed} ${t}.snappy.stst"
       }
     fi
     if [ -e ${t}.ssl.stst -a "${HAVE_SSL}" == "1" ]; then

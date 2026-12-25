@@ -1,4 +1,4 @@
-# Copyright 2013-2022 Fabian Groffen
+# Copyright 2013-2026 Fabian Groffen
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -41,7 +41,7 @@ man:
 bin_PROGRAMS = relay
 check_PROGRAMS = relaytest sendmetric
 relay_LINK = $(CCLD) $(AM_LDFLAGS) $(LDFLAGS) -o $@
-relay_LDADD = $(LIBGZIP) $(LIBLZ4) $(LIBSNAPPY) $(LIBSSL) \
+relay_LDADD = $(LIBGZIP) $(LIBLZ4) $(LIBSSL) \
 			  $(LIBONIGURUMA) $(LIBPCRE2) $(LIBPCRE)
 relay_SOURCES = \
 	relay.c \
@@ -65,7 +65,7 @@ relaytest_SOURCES = $(relay_SOURCES) \
 relaytest_CPPFLAGS = $(AM_CPPFLAGS) \
                      -Dtime=faketime -Dgettimeofday=fakegettimeofday
 sendmetric_LINK = $(CCLD) $(AM_LDFLAGS) $(LDFLAGS) -o $@
-sendmetric_LDADD = $(LIBGZIP) $(LIBLZ4) $(LIBSNAPPY) $(LIBSSL)
+sendmetric_LDADD = $(LIBGZIP) $(LIBLZ4) $(LIBSSL)
 sendmetric_SOURCES = sendmetric.c
 noinst_HEADERS = \
 	relay.h \

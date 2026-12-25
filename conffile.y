@@ -1,6 +1,6 @@
 %{
 /*
- * Copyright 2013-2022 Fabian Groffen
+ * Copyright 2013-2026 Fabian Groffen
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -142,7 +142,7 @@ struct _rcptr_trsp {
 
 %token crLISTEN
 %token crTYPE crLINEMODE crSYSLOGMODE crTRANSPORT
-%token crPLAIN crGZIP crLZ4 crSNAPPY crSSL crMTLS crUNIX
+%token crPLAIN crGZIP crLZ4 crSSL crMTLS crUNIX
 %token crPROTOMIN crPROTOMAX
 %token crSSL3 crTLS1_0 crTLS1_1 crTLS1_2 crTLS1_3
 %token crCIPHERS crCIPHERSUITES
@@ -456,16 +456,6 @@ cluster_transport_trans: crTRANSPORT crPLAIN  { $$ = W_PLAIN; }
 							router_yyerror(&yylloc, yyscanner, rtr,
 								ralloc, palloc,
 								"feature lz4 not compiled in");
-							YYERROR;
-#endif
-					    }
-					    | crTRANSPORT crSNAPPY    {
-#ifdef HAVE_SNAPPY
-							$$ = W_SNAPPY;
-#else
-							router_yyerror(&yylloc, yyscanner, rtr,
-								ralloc, palloc,
-								"feature snappy not compiled in");
 							YYERROR;
 #endif
 					    }
@@ -1123,23 +1113,6 @@ transport_mode_trans: crTRANSPORT crPLAIN
 						router_yyerror(&yylloc, yyscanner, rtr,
 							ralloc, palloc,
 							"feature lz4 not compiled in");
-						YYERROR;
-#endif
-					}
-			  		| crTRANSPORT crSNAPPY
-					{
-#ifdef HAVE_SNAPPY
-						if (($$ = ra_malloc(palloc,
-								sizeof(struct _rcptr_trsp))) == NULL)
-						{
-							logerr("malloc failed\n");
-							YYABORT;
-						}
-						$$->mode = W_SNAPPY;
-#else
-						router_yyerror(&yylloc, yyscanner, rtr,
-							ralloc, palloc,
-							"feature snappy not compiled in");
 						YYERROR;
 #endif
 					}
