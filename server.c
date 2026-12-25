@@ -1076,6 +1076,7 @@ server_new(
 		free(ret);
 		return NULL;
 	}
+	ret->strm->ctx = NULL;
 	ret->strm->nextstrm = NULL;
 
 	/* setup normal or SSL-wrapped socket first */

@@ -77,7 +77,7 @@
 #line 1 "conffile.y"
 
 /*
- * Copyright 2013-2022 Fabian Groffen
+ * Copyright 2013-2026 Fabian Groffen
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
