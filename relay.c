@@ -919,7 +919,7 @@ main(int argc, char * const argv[])
 
 		fflush(relay_stdout);
 		while (fgets(metricbuf, sizeof(metricbuf), stdin) != NULL) {
-			if ((p = strchr(metricbuf, '\n')) != NULL)
+			if ((p = (char *)strchr(metricbuf, '\n')) != NULL)
 				*p = '\0';
 			p = metricbuf;
 			while (isspace(*p))

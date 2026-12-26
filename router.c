@@ -1385,13 +1385,13 @@ router_readconfig(router *orig,
 			 * to point out the position of the error */
 			line = buf;
 			while (ret->parser_err.line-- > 1 && line != NULL) {
-				line = strchr(line, '\n');
+				line = (char *)strchr(line, '\n');
 				if (line)
 					line++;
 			}
 			if (line == NULL)
 				line = buf;  /* fallback, but will cause misplacement */
-			if ((p = strchr(line + ret->parser_err.stop, '\n')) != NULL)
+			if ((p = (char *)strchr(line + ret->parser_err.stop, '\n')) != NULL)
 				*p = '\0';
 			carlen = ret->parser_err.stop - ret->parser_err.start + 1;
 			carets = ra_malloc(palloc, carlen + 1);

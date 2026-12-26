@@ -968,11 +968,12 @@ int main(int argc, char *argv[]) {
 		}
 	} else {
 		char *host;
-		char *port;
+		const char *port;
 		struct addrinfo hints;
 		struct addrinfo *address;
+		const char *delim;
 
-		char *delim = strchr(c.spath, ':');
+		delim = strchr(c.spath, ':');
 		if (delim == NULL || delim[1] == '\0') {
 			fprintf(stderr, "address must be in format [host]:port\n");
 			GO_EXIT(-1);
