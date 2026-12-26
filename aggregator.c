@@ -154,7 +154,7 @@ aggregator_putmetric(
 		size_t nmatch,
 		regmatch_t *pmatch)
 {
-	char *v;
+	const char *v;
 	double val;
 	long long int epoch;
 	long long int itime;
