@@ -40,7 +40,9 @@ jobs:
           # oniguruma
           - --with-oniguruma --without-pcre2 --without-pcre
           # pcre
-          - --without-oniguruma --without-pcre2 --with-pcre
+          # Ubuntu dropped libpcre3-dev
+          #- --without-oniguruma --without-pcre2 --with-pcre
+          - --without-oniguruma --with-pcre2 --without-pcre
           # all defaults (detect)
           - ""
     runs-on: ${{ matrix.os }}
