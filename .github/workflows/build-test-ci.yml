@@ -50,7 +50,7 @@ jobs:
       - name: install deps
         run: >
           sudo apt-get install -y
-          libonig-dev libpcre3-dev libssl-dev
+          libonig-dev libpcre2-dev libssl-dev
           zlib1g-dev libsnappy-dev liblz4-dev
           wget
       - uses: actions/checkout@v2
